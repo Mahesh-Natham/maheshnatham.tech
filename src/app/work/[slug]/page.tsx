@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { getProject, projects } from "@/content/projects";
-import { projectSignal, SignalArt } from "@/components/ui/signal-art";
-import { CoverImage } from "@/components/ui/cover-image";
+import { SystemDiagram } from "@/components/ui/system-diagram";
 import { Tag } from "@/components/ui/tag";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
@@ -71,9 +70,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <p className="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-ink-2 md:text-2xl">{project.summary}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-14 aspect-[16/9] overflow-hidden rounded-lg border border-line md:mt-20">
-          {project.cover ? <CoverImage src={project.cover} alt={`${project.title} cover`} tone={project.tone} sizes="100vw" priority /> : <SignalArt variant={projectSignal(project.slug)} />}
-        </Reveal>
+        {project.slug === "afe-converter" || project.slug === "bidirectional-grid-inverter" ? (
+          <Reveal delay={0.1} className="mt-10 md:mt-14">
+            <SystemDiagram type={project.slug === "afe-converter" ? "afe" : "inverter"} />
+          </Reveal>
+        ) : null}
 
         <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12">
           <Reveal as="aside" className="md:col-span-4 lg:col-span-3">
@@ -101,7 +102,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   <dt className="sr-only">Live site</dt>
                   <dd>
                     <Button href={project.link} variant="ghost">
-                      Visit live site
+                      View project resources
                       <ArrowUpRight size={14} aria-hidden />
                     </Button>
                   </dd>

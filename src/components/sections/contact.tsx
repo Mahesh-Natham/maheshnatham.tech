@@ -16,7 +16,7 @@ export function Contact() {
     >
       <div className="container-x">
         <Reveal className="flex items-center gap-3 mb-8">
-          <span className="font-mono text-xs text-accent-2 tabular-nums">05</span>
+          <span className="font-mono text-xs text-accent-2 tabular-nums">07</span>
           <span className="h-px w-8 bg-paper/20" aria-hidden />
           <span className="eyebrow text-paper/60">Contact</span>
         </Reveal>
@@ -44,7 +44,7 @@ export function Contact() {
 
         <Reveal delay={0.25} className="mt-16 flex flex-col gap-6 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between">
           <p className="max-w-md text-sm text-paper/60">
-            Open to research collaboration in power electronics, embedded control and hardware validation.
+            {site.availability}. Based in {site.location}.
           </p>
           <ul className="flex flex-wrap gap-2">
             {site.socials.map((s) => (

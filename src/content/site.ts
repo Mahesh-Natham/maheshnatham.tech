@@ -19,6 +19,8 @@ export const site = {
 
   /** Short, professional title. Appears under the name in the hero. */
   role: "Power Electronics Hardware Engineer",
+  currentRole: "Technical Engineer, Power Electronics R&D",
+  affiliation: "Silov Solutions Pvt Ltd",
 
   /**
    * One-line positioning statement. Written for scanning, not reading.
@@ -27,10 +29,10 @@ export const site = {
   tagline: "Power electronics, from model to bench.",
 
   /** Where you are based. Shown in the hero meta and footer. */
-  location: "New Delhi, India",
+  location: "India",
 
   /** Availability line. Set to an empty string to hide. */
-  availability: "Open to PhD and research collaborations",
+  availability: "Open to power electronics R&D roles in Europe",
 
   /** Canonical production URL. Used for metadata, sitemap and OG tags. */
   url: "https://www.maheshnatham.tech",
@@ -53,7 +55,7 @@ export const site = {
 
   /** SEO defaults. Keep description under ~155 characters. */
   seo: {
-    title: "Durga Mahesh Natham — Power Electronics Hardware Engineer",
+    title: "Durga Mahesh Natham | Power Electronics & EV R&D",
     description:
       "Portfolio of Durga Mahesh Natham: power electronics hardware design, grid-connected inverters, EV charging infrastructure, PCB layout, control systems and MATLAB/Simulink.",
     keywords: [
@@ -83,8 +85,10 @@ export interface SocialLink {
 /** Primary navigation. `href` values starting with `/#` scroll to sections on the home page. */
 export const navigation = [
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
+  { label: "Industry", href: "/#industry" },
+  { label: "Tools", href: "/#tools" },
   { label: "Research", href: "/#research" },
+  { label: "About", href: "/#about" },
   { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -96,8 +100,9 @@ export const navigation = [
 export const about = {
   heading: "From block diagram to a board that runs on the bench.",
   paragraphs: [
-    "I am an M.Tech graduate in Autonomous Electric Vehicles from Mahindra University, with research and industry experience in power electronics. My work covers the full development cycle: schematic capture and multi-layer PCB layout in Altium, gate-drive and sensing design, controller design and tuning in MATLAB/Simulink, STM32 firmware in Embedded C, and hardware bring-up with an oscilloscope and power analyser in hand.",
-    "At Mahindra University I worked on grid-connected converter control and a reduced-scale electric vehicle research platform. My industry work includes EV charger test equipment, emulators and regenerative loads.",
+    "I design hardware for EV charging and grid-connected power systems. My work spans schematic capture, multilayer PCB layout, gate-drive and sensing circuits, STM32 firmware, and bench validation.",
+    "I came to power electronics through a diploma in EEE, a B.Tech, and then an M.Tech at Mahindra University, where I ranked second. Teaching power electronics and autonomous EV labs taught me to explain the decisions behind a design, not just show the finished board.",
+    "In industry R&D I work on chargers, inverters, and the equipment used to test them. I am particularly interested in EV powertrain, charging, and hardware-in-the-loop roles in Europe.",
   ],
   principles: [
     {
@@ -118,30 +123,23 @@ export const about = {
     },
   ],
   tools: [
-    "Altium Designer",
-    "MATLAB / Simulink",
-    "Embedded Coder",
-    "PLECS",
-    "LTspice",
-    "STM32",
-    "ESP32",
-    "Embedded C",
-    "CAN",
-    "Modbus RTU / TCP",
-    "LabVIEW",
-    "SVPWM / FOC",
-    "PR & PI Control",
-    "HIL Testing",
+    { title: "Power hardware", detail: "Inverters, AFE, PFC, DC–DC converters, EVSE, regenerative loads, multilayer PCB design" },
+    { title: "Control and embedded", detail: "MATLAB/Simulink, STM32, ESP32, Embedded C, PI/PR and FOC, CAN and Modbus" },
+    { title: "Validation and documentation", detail: "HIL testing, LabVIEW, oscilloscope and power analyser, datasheets and lab manuals" },
+    { title: "Engineering software", detail: "Altium Designer, PLECS, LTspice, Python, TypeScript, Rust and Git" },
   ],
   /** Path relative to /public. A portrait, ideally 4:5 ratio. Set to undefined to show a plain swatch. */
   portrait: undefined as string | undefined, // e.g. "/images/portrait.jpg"
   /** Short experience timeline. Newest first. */
   experience: [
-    { period: "Industry R&D", role: "Technical Lead, Power Electronics R&D", org: "Silov Solutions (IIT Delhi Incubated)" },
-    { period: "2025", role: "Intern, Power Electronics Hardware & Software", org: "Silov Solutions" },
-    { period: "2024 — 2025", role: "Junior Research Fellow", org: "Evolve Lab, Mahindra University" },
-    { period: "2023 — 2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University" },
-    { period: "2020 — 2023", role: "B.Tech, Electrical & Electronics Engineering", org: "Dhanekula Institute of Engineering & Technology" },
+    { period: "Jul 2025–present", role: "Technical Engineer, Power Electronics R&D", org: "Silov Solutions Pvt Ltd", detail: "EV charging and test hardware from schematic and PCB through bring-up and validation. Modbus and power-line interfaces; specifications and user documentation." },
+    { period: "Apr–Jun 2025", role: "R&D Engineer Intern", org: "Silov Solutions", detail: "Built a three-phase bidirectional inverter proof of concept using an STM32 Nucleo and an IGBT stack." },
+    { period: "Aug 2023–Apr 2025", role: "Teaching Assistant", org: "Mahindra University · École Centrale School of Engineering", detail: "Ran Power Electronics and Autonomous EV labs and wrote an STM32 timers lab manual." },
+  ],
+  education: [
+    { period: "2023–2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University · 2nd rank · CGPA 8.7/10" },
+    { period: "2020–2023", role: "B.Tech, Electrical & Electronics Engineering", org: "Dhanekula Institute of Engineering & Technology" },
+    { period: "2017–2020", role: "Diploma, Electrical & Electronics Engineering", org: "Govt. Polytechnic, Vizianagaram" },
   ],
 } as const;
 
@@ -156,29 +154,33 @@ export interface Publication {
   year: string;
   status: string;
   link?: string;
+  doi?: string;
+  authors?: string;
+  credit?: string;
 }
 
 export const research: Publication[] = [
   {
     kind: "paper",
     title: "Hardware-Agnostic Real-Time Control of Grid-Connected Inverters Using a Hybrid Development Methodology",
-    venue: "IEEE SEFET 2026, International Conference on Sustainable Energy, Electronics, and Future Technologies",
+    venue: "2026 IEEE 6th International Conference on Sustainable Energy and Future Electric Transportation (SEFET), pp. 1–6",
     year: "2026",
-    status: "Submitted",
+    status: "Published",
+    credit: "First author",
+    authors: "Durga Mahesh Natham, Sreedhar Madichetty, Sriranga Suprabhath Koduru, and Venkata Siva Prasad Machina",
+    doi: "10.1109/SEFET69291.2026.11687048",
+    link: "https://ieeexplore.ieee.org/document/11687048/",
   },
   {
     kind: "paper",
     title: "An Event-Triggered Dual-Polarity Gate Clamp for GaN HEMT Gate Oscillation Suppression",
-    venue: "Journal paper",
-    year: "2025",
-    status: "Under review",
-  },
-  {
-    kind: "patent",
-    title: "Automated Electric Vehicle Charging with Adaptive Movement Mechanism",
-    venue: "Indian Patent Office, Pub. No. 202411085432",
-    year: "2024",
+    venue: "IEEE Transactions on Power Electronics, vol. 41, no. 9, pp. 14402–14405",
+    year: "2026",
     status: "Published",
+    credit: "Co-author",
+    authors: "Mohan Krishna Banda, Sreedhar Madichetty, Durga Mahesh Natham, and Sriranga Suprabhath Koduru",
+    doi: "10.1109/TPEL.2026.3689188",
+    link: "https://doi.org/10.1109/TPEL.2026.3689188",
   },
   {
     kind: "patent",
@@ -186,5 +188,12 @@ export const research: Publication[] = [
     venue: "Indian Patent Office · Granted 8 July 2026",
     year: "2026",
     status: "Granted",
+  },
+  {
+    kind: "patent",
+    title: "Automated Electric Vehicle Charging with Adaptive Movement Mechanism",
+    venue: "Indian Patent Office · Application published",
+    year: "2024",
+    status: "Published",
   },
 ];

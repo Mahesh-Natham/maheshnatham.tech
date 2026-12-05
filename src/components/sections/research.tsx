@@ -23,9 +23,9 @@ export function Research() {
     <section id="research" aria-labelledby="research-title" className="scroll-mt-24 border-t border-line py-24 md:py-32">
       <div className="container-x">
         <SectionHeading
-          index="03"
+          index="05"
           eyebrow="Research"
-          title="Papers and patents from the lab bench."
+          title="Publications and patents."
           description="Selected work on grid-connected converter control, power semiconductor switching and EV charging."
         />
 
@@ -53,6 +53,9 @@ export function Research() {
                       )}
                     </h3>
                     <p className="mt-2 text-sm text-ink-3">{item.venue}</p>
+                    {item.authors && <p className="mt-3 text-sm leading-relaxed text-ink-2">{item.authors}</p>}
+                    {item.credit && <p className="mt-2 font-mono text-xs text-accent">{item.credit}</p>}
+                    {item.doi && <a className="link-draw mt-2 inline-block break-all font-mono text-xs text-ink-2" href={`https://doi.org/${item.doi}`}>DOI {item.doi}</a>}
                   </Reveal>
                 ))}
               </ul>

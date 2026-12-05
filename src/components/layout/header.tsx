@@ -47,7 +47,7 @@ export function Header() {
       setOpen(false);
       menuButton.current?.focus();
     };
-    const wide = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia("(min-width: 1024px)");
     const onResize = () => { if (wide.matches) setOpen(false); };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -96,7 +96,7 @@ export function Header() {
             <span className="hidden size-1.5 translate-y-[-2px] rounded-full bg-accent transition-transform duration-500 group-hover:scale-150 sm:inline-block" aria-hidden />
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             <ul className="flex items-center gap-7">
               {navigation.map((item) => (
                 <li key={item.href}>
@@ -112,7 +112,7 @@ export function Header() {
             <ThemeToggle />
           </div>
 
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
             <ThemeToggle />
             <button
               ref={menuButton}
@@ -141,7 +141,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-paper pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-20 lg:hidden"
           >
             <ul className="container-x flex flex-col gap-2">
               {navigation.map((item, i) => (
@@ -154,7 +154,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 border-b border-line py-5 font-serif text-4xl"
+                    className="flex items-baseline gap-4 border-b border-line py-3 font-serif text-2xl"
                   >
                     <span className="font-mono text-xs text-accent">0{i + 1}</span>
                     {item.label}

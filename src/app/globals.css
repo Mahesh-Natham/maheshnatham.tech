@@ -17,15 +17,15 @@
 ------------------------------------------------------------------- */
 
 :root {
-  --paper: #f6f3ee;
-  --paper-2: #efeae2;
-  --paper-3: #e6dfd4;
-  --ink: #14161a;
-  --ink-2: #3a3d44;
-  --ink-3: #6b6f78;
-  --line: #d9d2c6;
-  --accent: #8b2e2e;
-  --accent-2: #a63c3c;
+  --paper: #f4f6f7;
+  --paper-2: #eaf0f2;
+  --paper-3: #dce5e9;
+  --ink: #172530;
+  --ink-2: #3c4f5a;
+  --ink-3: #4f6571;
+  --line: #ccd8dd;
+  --accent: #765043;
+  --accent-2: #895e50;
   --accent-soft: rgba(139, 46, 46, 0.1);
   --sage: #6e7f6a;
   --sage-soft: rgba(110, 127, 106, 0.14);
@@ -65,7 +65,7 @@
   --color-sage-soft: var(--sage-soft);
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-serif: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
@@ -369,4 +369,9 @@
   border-radius: .35rem;
   content: "";
   pointer-events: none;
+}
+
+.system-diagram {
+  color: #effaf9;
+  background: #233842;
 }

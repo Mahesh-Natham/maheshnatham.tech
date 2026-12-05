@@ -13,7 +13,7 @@ export async function Journal() {
     <section id="journal" aria-labelledby="journal-title" className="scroll-mt-24 border-t border-line py-24 md:py-32">
       <div className="container-x">
         <SectionHeading
-          index="04"
+          index="06"
           eyebrow="Journal"
           title="Notes from the bench, written as I go."
           description="Short posts on power electronics design, control tuning, PCB layout lessons and the occasional debugging story."

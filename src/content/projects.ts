@@ -48,60 +48,55 @@ export const projects: Project[] = [
   {
     slug: "bidirectional-grid-inverter",
     title: "10 kW Bidirectional Grid-Connected Inverter",
-    summary: "Full-cycle design of a three-phase IGBT inverter with STM32 control, from Altium layout to PR current control on the bench.",
+    summary: "A 10 kW-rated three-phase prototype built to study portable real-time control. The published experiment used a 3 kW load.",
     year: "2024 — 2025",
-    role: "Junior Research Fellow, hardware and control",
-    client: "Evolve Lab, Mahindra University",
+    role: "M.Tech thesis: hardware and control",
+    client: "Mahindra University",
     tags: ["Power electronics", "PCB layout", "PR control", "STM32"],
     // cover: "/images/projects/grid-inverter.jpg",
     tone: "#2b3a4a",
     featured: true,
+    link: "https://github.com/Mahesh-Natham/TPGCI",
     body: {
       challenge:
         "The lab needed a research-grade bidirectional inverter that could push and pull power from the grid with low distortion, and that could be reprogrammed quickly as control algorithms evolved. Off-the-shelf units were closed boxes; the platform had to be fully open, from gate drive to firmware.",
       approach:
         "I designed the schematic and multi-layer PCB in Altium with power and signal layers deliberately separated, then designed the gate-drive and current/voltage sensing chains. On the control side I implemented SPWM and a Proportional-Resonant current controller, and tuned the PI loops from phase-margin and crossover-frequency targets rather than trial and error. Firmware was written in Embedded C on STM32, with MATLAB Embedded Coder used to auto-generate control code straight from the Simulink model for rapid iteration. I also wrote custom Modbus master/slave libraries for the control system.",
       outcome:
-        "The prototype was assembled, brought up and characterised on the bench with an oscilloscope and power analyser. Systematic loop tuning produced a measurable improvement in THD and transient response over the initial design. The platform became the basis for ongoing research on advanced grid-converter control and led to a conference paper on hardware-agnostic real-time control.",
-      highlights: ["10 kW, three-phase, bidirectional", "Multi-layer Altium PCB, IGBT power stage", "PR + PI control tuned by frequency response"],
+        "The co-authored IEEE SEFET study reported validation on a 10 kW-rated prototype under a 3 kW experimental load. The 10 kW figure is the hardware rating, not the reported test load.",
+      highlights: ["10 kW prototype rating", "3 kW experimental load", "Model-based control and embedded implementation"],
     },
   },
   {
     slug: "regenerative-electronic-load",
     title: "Regenerative Electronic Load",
-    summary: "A test load that returns most of the absorbed power to the grid instead of dissipating it as heat.",
+    summary: "A programmable test load designed to return absorbed energy to the grid instead of dissipating it as heat.",
     year: "2025",
-    role: "Technical Lead, hardware design and bring-up",
+    role: "Schematic, PCB layout and bring-up",
     client: "Silov Solutions",
-    tags: ["Grid-tied", "Bidirectional converter", "Altium"],
+    tags: ["Power electronics", "PCB design", "Bench validation"],
     // cover: "/images/projects/regen-load.jpg",
     tone: "#7a4a3a",
     body: {
-      challenge:
-        "Conventional electronic loads burn every watt they absorb, which makes long-duration testing of power supplies and chargers expensive and thermally awkward. The goal was a load that behaves like a resistor to the device under test but sends the energy back to the grid.",
-      approach:
-        "I owned the schematic and PCB layout and led early bring-up. The architecture pairs a controllable input stage with a grid-tied inverter stage, so absorbed power flows through to the grid with only conversion losses dissipated. Fault isolation during prototype testing was done with an oscilloscope and logic analyser across the gate-drive, sensing and communication sub-circuits.",
-      outcome:
-        "The prototype reached bring-up and validation, and was presented to faculty at IIT Delhi, IIT Dhanbad and IIT Roorkee. Their feedback was folded into the next design iteration to move the system toward product quality.",
+      challenge: "Power supplies and converters need a controllable test load during development.",
+      approach: "I contributed to schematic design, PCB layout and early prototype bring-up.",
+      outcome: "The prototype supported bench testing and informed the next design iteration.",
     },
   },
   {
     slug: "ev-emulator-hil",
     title: "EV Emulator — HIL Test Platform",
-    summary: "Hardware-in-the-loop emulation of an EV battery and powertrain so on-board chargers can be tested without a vehicle.",
+    summary: "A hardware-in-the-loop platform for repeatable EV charger tests without relying on a physical vehicle.",
     year: "2025",
-    role: "Technical Lead, hardware and embedded control",
+    role: "Hardware and embedded control",
     client: "Silov Solutions",
-    tags: ["HIL", "CAN", "Modbus", "STM32"],
+    tags: ["HIL", "EV charging", "Embedded hardware"],
     // cover: "/images/projects/ev-emulator.jpg",
     tone: "#4a5a48",
     body: {
-      challenge:
-        "Testing an on-board charger against a real EV is slow, expensive and hard to make repeatable. Charger developers needed something that looks like a vehicle on the connector and on the CAN bus, but can be scripted.",
-      approach:
-        "I built an HIL emulator around an STM32 running the real-time battery and powertrain model. It reads and emulates BMS data over CAN, and accepts charging commands over Modbus so it can be driven from test software. Circuit design, PCB layout and bring-up were all handled in-house.",
-      outcome:
-        "The emulator gives a repeatable, scriptable stand-in for an EV, letting charger firmware and hardware be validated on the bench across scenarios that would be impractical with a physical vehicle.",
+      challenge: "Physical vehicle tests can be time-consuming and difficult to repeat.",
+      approach: "I worked on embedded hardware and integrated the emulator into a charger test setup.",
+      outcome: "The platform supported repeatable bench tests before vehicle-level checks.",
     },
   },
   {
@@ -120,46 +115,55 @@ export const projects: Project[] = [
       approach:
         "I derived the PI gains analytically from phase-margin and crossover-frequency targets using frequency-response analysis, then validated the closed loop in MATLAB/Simulink before any hardware. In parallel I ran conduction and switching loss calculations to select the switching devices and size the heatsink with margin.",
       outcome:
-        "The controller met its bandwidth and phase-margin targets in simulation on the first pass, and the loss analysis gave a defensible thermal design for the 10 kW rating.",
+        "The work established a simulation baseline for the control loops and a loss model for selecting switches and sizing the heatsink. This case study describes simulation and design work, not a reported bench test.",
       highlights: ["10 kW three-phase AFE", "Analytical PI design, no trial and error", "Loss-based device and heatsink sizing"],
     },
   },
   {
     slug: "evse-prototype",
     title: "EVSE Charging Station Prototype",
-    summary: "ESP32-based EV supply equipment with a custom Nextion HMI library and Modbus control and monitoring.",
+    summary: "An EV charging equipment prototype integrating embedded control, an operator interface, and remote monitoring.",
     year: "2025",
     role: "Hardware, firmware and HMI",
     client: "Silov Solutions",
-    tags: ["EVSE", "ESP32", "HMI", "Modbus"],
+    tags: ["EVSE", "Embedded control", "Documentation"],
     // cover: "/images/projects/evse.jpg",
     tone: "#3a3a5a",
     body: {
-      challenge:
-        "The product needed a compact charging station controller with a touch interface and a way to be monitored and controlled from external software, built quickly enough to iterate with users.",
-      approach:
-        "I handled circuit design, PCB layout and bring-up on an ESP32 platform. I wrote a custom driver library for the Nextion HMI display and integrated Modbus so the station could be commanded and monitored remotely. Specification sheets and a user manual were prepared alongside the hardware.",
-      outcome:
-        "A working EVSE prototype with a touch HMI and remote control interface, documented and ready for the next design iteration.",
+      challenge: "The engineering team needed a practical way to operate and monitor a charger prototype during development.",
+      approach: "I contributed to hardware, firmware, the user interface, and operating documentation.",
+      outcome: "The prototype brought these functions together for bench evaluation.",
+    },
+  },
+  {
+    slug: "pv-array-emulator",
+    title: "PV Array Emulator",
+    summary: "A programmable source for testing how inverters behave with solar-array-like inputs.",
+    year: "2025–2026",
+    role: "Test software and user interface",
+    client: "Silov Solutions",
+    tags: ["PV emulation", "LabVIEW", "Test equipment"],
+    tone: "#4a5a48",
+    body: {
+      challenge: "A physical solar array makes identical input conditions difficult to reproduce across trials.",
+      approach: "I worked on the operator interface and test software for the emulator.",
+      outcome: "The setup provided a controllable test input for inverter evaluation.",
     },
   },
   {
     slug: "grid-connected-inverter-silov",
     title: "Grid-Connected Inverter",
-    summary: "Hardware design and closed-loop controller setup for a commercial grid-tied inverter, validated under controlled conditions.",
+    summary: "Industry R&D on grid-connected conversion hardware and its test setup.",
     year: "2025",
     role: "Hardware design and control",
     client: "Silov Solutions",
-    tags: ["Grid-tied", "Closed-loop control", "Validation"],
+    tags: ["Grid-connected", "Converter hardware", "Validation"],
     // cover: "/images/projects/gci.jpg",
     tone: "#4a3a5a",
     body: {
-      challenge:
-        "Move a grid-connected inverter from lab concept toward a product: robust hardware, a stable closed loop, and measured evidence that it behaves under realistic conditions.",
-      approach:
-        "I contributed to the power and control hardware, set up the closed-loop controller, and supported system-level validation and measurement under controlled conditions. Modbus RTU/TCP and PLC communication interfaces were implemented on the microcontroller so the inverter could be driven from monitoring software, coordinating closely with firmware colleagues.",
-      outcome:
-        "A validated inverter prototype with a working control loop and an industrial communication interface, plus the documentation set needed for the product programme.",
+      challenge: "A prototype needs reliable sensing, control and repeatable test procedures before it can move to system evaluation.",
+      approach: "I contributed to power and control hardware, closed-loop setup and bench validation.",
+      outcome: "The work supported prototype testing and technical documentation.",
     },
   },
 ];

@@ -1,0 +1,34 @@
+---
+title: "Why I test chargers against an emulator, not a car"
+date: "2025-08-04"
+summary: "Building a hardware-in-the-loop EV emulator on STM32 with CAN and Modbus turned charger validation from a logistics problem into a scripted test suite."
+tags: ["HIL", "EV charging", "CAN", "embedded"]
+---
+
+Validating an on-board charger or EVSE against a real electric vehicle sounds obviously correct. In practice it is slow, expensive, and almost impossible to make repeatable. You need the car, a driver, a charge bay, and a battery at the right state of charge. Then you run one scenario and wait an hour for the next.
+
+At Silov we replaced the car with hardware that pretends to be one.
+
+## What the charger actually sees
+
+From the charger's point of view, an EV is three things:
+
+1. A **CAN bus** on which a BMS reports voltage, current limits, temperature and state of charge.
+2. A **power terminal** that behaves like a battery: a voltage that rises as energy goes in, with internal resistance.
+3. A **control interface** that accepts start, stop and current setpoint commands.
+
+If you reproduce those three faithfully, the charger cannot tell the difference. That is the whole idea behind the EV emulator.
+
+## The build
+
+An STM32 runs the real-time battery and powertrain model, updating the terminal behaviour every control cycle. It publishes BMS frames over CAN exactly as a vehicle would, and it accepts Modbus commands so test software can script scenarios: low state of charge, a cell over temperature, a sudden current limit drop.
+
+Circuit design, PCB layout and bring-up were done in-house, which meant the same team that built it could extend it when a new charger revealed a case we had not covered.
+
+## What it changed
+
+A test that used to need a vehicle and half a day now runs from a script in minutes, and it runs the same way every time. Edge cases that would be unsafe or impractical to provoke on a real battery, like a BMS fault mid-charge, become a line in a test file.
+
+## The general lesson
+
+HIL is not only for automotive OEMs with big budgets. If the thing you are testing talks over a bus and sees a terminal, you can probably emulate it with a microcontroller and a controllable power stage. The payoff is repeatability, and repeatability is what turns validation into engineering rather than hope.

@@ -1,0 +1,33 @@
+---
+title: "Layout lessons from a 10 kW inverter board"
+date: "2024-11-18"
+summary: "What I got wrong on the first multi-layer power PCB and the rules I now follow for gate drive, sensing and layer stacking."
+tags: ["PCB layout", "Altium", "hardware"]
+---
+
+Schematics are where you decide what the circuit does. Layout is where you decide whether it works. On a 10 kW IGBT inverter the second part is not optional, and my first board taught me that the hard way.
+
+## Separate power and signal, physically
+
+The biggest structural decision is layer assignment. I now dedicate outer layers on one side to the power stage (DC bus, phase outputs, IGBT connections) and keep the control, sensing and communication traces on the opposite side with a solid ground plane between them. Crossing a high di/dt power trace with a sensing trace on an adjacent layer couples switching noise straight into your current measurement, and you will spend days blaming the controller.
+
+## Gate loops: short, tight, and return on the adjacent layer
+
+Every gate drive path is a loop: driver output to gate, and emitter/source back to the driver ground. The area of that loop is inductance, and inductance with a fast edge is ringing and possible false turn-on. Rules I follow now:
+
+- Driver as close to the switch as the package allows.
+- Gate trace and its return routed over each other on adjacent layers.
+- Gate resistor at the gate pin, not at the driver.
+- Kelvin connection to the emitter for the driver reference where the module offers one.
+
+## Sensing: differential where you can, guarded where you cannot
+
+Current sensors and voltage dividers feed op-amp conditioning before the ADC. I route those as differential pairs where the sensor supports it, keep them away from the power layer, and give them their own ground return to the ADC reference. For single-ended sensing I run a guard trace at the reference potential alongside.
+
+## Thermal is layout too
+
+Device losses set the heatsink, but the board has to get heat out of the terminals. Wide copper, thermal vias under the module, and no thin necks in the DC bus. I run the loss calculation before layout so I know which nodes need the copper.
+
+## What I would do again
+
+The second revision of the board fixed the sensing coupling and shortened the gate loops, and bring-up went from weeks of chasing noise to a couple of days of verifying the model. Layout is not the final step after the design. It is the design.

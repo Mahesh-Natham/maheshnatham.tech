@@ -1,0 +1,43 @@
+---
+title: "Tuning a PI loop from phase margin, not trial and error"
+date: "2025-03-10"
+summary: "The frequency-response method I use to pick current-loop gains for grid-connected converters, and why it beat my earlier guesswork on THD and transient response."
+tags: ["control", "grid-connected", "MATLAB"]
+---
+
+For my first inverter prototype I tuned the current loop the way most people do the first time: pick a Kp, watch the scope, nudge it, repeat. It worked, eventually. It also took a week, and I could not have told you why the final numbers were the right ones.
+
+On the 10 kW bidirectional inverter at Evolve Lab I did it properly, and the difference was large enough that I want to write it down.
+
+## Start from the plant
+
+For a grid-connected inverter with an L filter, the current loop plant from modulation voltage to inductor current is close to
+
+$$G_p(s) = \frac{1}{L s + R}$$
+
+with a PWM and sampling delay of roughly one and a half switching periods. Model that delay as $e^{-1.5 T_s s}$ or a first-order Padé approximation. Ignoring it is the single most common reason a loop that looks fine on paper rings on hardware.
+
+## Pick targets, then derive gains
+
+Two numbers define the loop:
+
+- **Crossover frequency** $f_c$: I aim for one tenth of the switching frequency as a starting point. For 10 kHz switching that is 1 kHz.
+- **Phase margin** $\phi_m$: 45 to 60 degrees. Lower is faster but rings; higher is sluggish.
+
+With a PI controller $G_c(s) = K_p + K_i / s$, set the open-loop gain to unity at $f_c$ and the phase to $-180^\circ + \phi_m$. Two equations, two unknowns. You get $K_p$ and $K_i$ analytically. No guessing.
+
+## Check it in Simulink before touching the board
+
+I build the loop in Simulink with the delay included and run a Bode plot plus a step response. If the phase margin reads back within a few degrees of the target and the step settles without overshoot beyond what the margin predicts, the design is done. If not, the model is wrong, and it is far cheaper to find that out in simulation.
+
+Then I let Embedded Coder generate the controller code for the STM32 straight from the model. The gains in firmware are exactly the gains in the analysis.
+
+## What changed on the bench
+
+Against the trial-and-error version, the analytically tuned loop gave a clear reduction in current THD and a faster, cleaner transient when the reference stepped. More importantly, when something did look off I had a model to compare against, so debugging became a matter of finding where the hardware differed from the model rather than randomly adjusting gains.
+
+## The PR controller
+
+For sinusoidal references a plain PI leaves steady-state error at the grid frequency. A Proportional-Resonant controller puts infinite gain exactly at $\omega_0$ and fixes that. The same phase-margin method applies: the resonant term barely affects phase at $f_c$ if $f_c$ is well above 50 Hz, so you design the proportional part first and add resonance second.
+
+If you take one thing from this: decide your crossover and phase margin before you open the gain block. Everything else follows.

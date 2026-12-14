@@ -60,9 +60,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <article className="pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="container-x">
         <Reveal as="header">
-          <Link href="/#work" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
+          <Link href="/work/" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
-            Selected work
+            All projects
           </Link>
 
           <div className="mt-10 flex items-center gap-3">
@@ -110,6 +110,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   ))}
                 </dd>
               </div>
+              {project.stage ? (
+                <div>
+                  <dt className="eyebrow mb-1.5">Status</dt>
+                  <dd className="text-ink">{project.stage}</dd>
+                </div>
+              ) : null}
               {project.validation ? (
                 <div>
                   <dt className="eyebrow mb-1.5">Validation</dt>

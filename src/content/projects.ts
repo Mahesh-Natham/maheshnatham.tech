@@ -21,7 +21,15 @@ export type ProjectMedia = {
   | { kind: "video"; title: string; poster: string; captions?: string }
 );
 
+export const projectCategories = [
+  { id: "power", title: "Power electronics and research" },
+  { id: "industry", title: "Industry R&D" },
+  { id: "software", title: "Software and tools" },
+] as const;
+
 export interface Project {
+  category: (typeof projectCategories)[number]["id"];
+  stage?: "Published research" | "Source available";
   /** URL-safe identifier. Also the route: /work/[slug]. */
   slug: string;
   title: string;
@@ -59,6 +67,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "bidirectional-grid-inverter",
+    category: "power",
     title: "10 kW Bidirectional Grid-Connected Inverter",
     summary: "A 10 kW-rated three-phase prototype built to study portable real-time control. The published experiment used a 3 kW load.",
     year: "2024 — 2025",
@@ -96,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "regenerative-electronic-load",
+    category: "industry",
     title: "Regenerative Electronic Load",
     summary: "A programmable test load designed to return absorbed energy to the grid instead of dissipating it as heat.",
     year: "2025",
@@ -112,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ev-emulator-hil",
+    category: "industry",
     title: "EV Emulator — HIL Test Platform",
     summary: "A hardware-in-the-loop platform for repeatable EV charger tests without relying on a physical vehicle.",
     year: "2025",
@@ -128,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: "afe-converter",
+    category: "power",
     title: "Three-Phase Active Front End — 10 kW",
     summary: "PI controller design from phase-margin targets, validated in Simulink, with loss analysis to size switches and heatsink.",
     year: "2024",
@@ -148,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: "evse-prototype",
+    category: "industry",
     title: "EVSE Charging Station Prototype",
     summary: "An EV charging equipment prototype integrating embedded control, an operator interface, and remote monitoring.",
     year: "2025",
@@ -164,6 +177,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pv-array-emulator",
+    category: "industry",
     title: "PV Array Emulator",
     summary: "A programmable source for testing how inverters behave with solar-array-like inputs.",
     year: "2025–2026",
@@ -179,6 +193,7 @@ export const projects: Project[] = [
   },
   {
     slug: "grid-connected-inverter-silov",
+    category: "industry",
     title: "Grid-Connected Inverter",
     summary: "Industry R&D on grid-connected conversion hardware and its test setup.",
     year: "2025",
@@ -191,6 +206,57 @@ export const projects: Project[] = [
       challenge: "A prototype needs reliable sensing, control and repeatable test procedures before it can move to system evaluation.",
       approach: "I contributed to power and control hardware, closed-loop setup and bench validation.",
       outcome: "The work supported prototype testing and technical documentation.",
+    },
+  },
+  {
+    slug: "gan-gate-clamp",
+    category: "power",
+    stage: "Published research",
+    title: "Dual-Polarity Gate Clamp for GaN HEMTs",
+    summary: "Co-authored research on suppressing gate-voltage overshoot and undershoot in fast-switching GaN devices.",
+    year: "2026",
+    role: "Co-author; first author: Mohan Krishna Banda",
+    tags: ["GaN", "Gate drive", "Switching transients"],
+    tone: "#7a4a3a",
+    resources: [{ label: "Read the IEEE Transactions paper", href: "https://doi.org/10.1109/TPEL.2026.3689188" }],
+    body: {
+      challenge: "Fast switching can produce unwanted positive and negative excursions at the gate of a GaN transistor.",
+      approach: "The research team studied a passive, event-triggered clamp that responds to excursions in both polarities.",
+      outcome: "The work was published in IEEE Transactions on Power Electronics by Mohan Krishna Banda, Sreedhar Madichetty, Durga Mahesh Natham and Sriranga Suprabhath Koduru. The paper is the source for the circuit and reported results.",
+    },
+  },
+  {
+    slug: "tapline",
+    category: "software",
+    stage: "Source available",
+    title: "Tapline",
+    summary: "A local tool for inspecting serial and bus traffic during embedded-system bring-up.",
+    year: "2026",
+    role: "Personal software project",
+    tags: ["Python", "Modbus RTU", "CAN", "Embedded debugging"],
+    tone: "#4a5a48",
+    resources: [{ label: "View Tapline on GitHub", href: "https://github.com/Mahesh-Natham/Tapline-CommunicationDebugger" }],
+    body: {
+      challenge: "When a controller and display disagree, a raw byte stream makes it hard to connect what changed on screen with what changed on the wire.",
+      approach: "Tapline lets you mark an event, inspect the surrounding frames and map changing bytes to fields. Its built-in Modbus demo provides a starting point that needs no hardware.",
+      outcome: "The source and demo are available on GitHub. The demo is simulated; it is not a capture from production hardware.",
+    },
+  },
+  {
+    slug: "zeno-whiteboard",
+    category: "software",
+    stage: "Source available",
+    title: "Zeno Whiteboard",
+    summary: "An infinite canvas for engineering diagrams, notes and project planning.",
+    year: "2026",
+    role: "Personal software project",
+    tags: ["React", "Konva", "Rich-text editing"],
+    tone: "#4a3a5a",
+    resources: [{ label: "View Zeno on GitHub", href: "https://github.com/Mahesh-Natham/Zeno-White-Board" }],
+    body: {
+      challenge: "Hardware projects use diagrams, task boards and notes together, but they often end up in separate tools.",
+      approach: "Zeno places connected shapes, sticky notes, Kanban boards and rich-text documents on the same canvas. The project uses React and Konva for canvas rendering and Tiptap for document editing.",
+      outcome: "The repository contains the project source. This entry is a project overview, not a claim of production deployment.",
     },
   },
 ];

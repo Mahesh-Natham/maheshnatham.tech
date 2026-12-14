@@ -9,10 +9,9 @@ const feature = [
   { slug: "afe-converter", type: "afe", label: "Converter control · Simulation" },
 ] as const;
 
-const industrySlugs = ["ev-emulator-hil", "regenerative-electronic-load", "evse-prototype", "pv-array-emulator", "grid-connected-inverter-silov"];
-
 export function Work() {
-  const industry = projects.filter((p) => industrySlugs.includes(p.slug));
+  const industry = projects.filter((p) => p.category === "industry");
+  const tools = projects.filter((p) => p.category === "software");
   const linkedRows = (entries: Project[]) => entries.map((project) => (
     <li key={project.slug}>
       <Link href={`/work/${project.slug}`} className="group flex h-full flex-col rounded-xl border border-line bg-paper px-4 py-4 transition-colors hover:border-accent sm:px-5">
@@ -48,7 +47,9 @@ export function Work() {
               );
             })}
           </ul>
-
+          <Link href="/work/" className="link-draw mt-6 inline-flex text-sm font-semibold text-accent">
+            Browse all projects
+          </Link>
         </div>
       </section>
       <section id="industry" aria-labelledby="industry-title" className="scroll-mt-24 border-t border-line bg-paper-2/60 py-16 md:py-24">
@@ -63,18 +64,7 @@ export function Work() {
         <div className="container-x">
           <p className="eyebrow text-accent">03 / Software &amp; tools</p>
           <h2 id="tools-title" className="mt-3 font-serif text-3xl leading-tight md:text-5xl">Tools I build alongside the hardware.</h2>
-          <ul className="mt-7 grid gap-4 sm:grid-cols-2">
-            <li className="border border-line bg-paper-2/55 p-5">
-              <h3 className="font-serif text-2xl">Tapline</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">A local communication debugger for embedded lab setups, with serial and bus inspection and a demo simulator.</p>
-              <a className="link-draw mt-4 inline-flex text-sm font-semibold text-accent" href="https://github.com/Mahesh-Natham/Tapline-CommunicationDebugger">Tapline on GitHub</a>
-            </li>
-            <li className="border border-line bg-paper-2/55 p-5">
-              <h3 className="font-serif text-2xl">Zeno Whiteboard</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">A collaborative canvas for systems diagrams, notes and rich-text documents.</p>
-              <a className="link-draw mt-4 inline-flex text-sm font-semibold text-accent" href="https://github.com/Mahesh-Natham/Zeno-White-Board">Zeno on GitHub</a>
-            </li>
-          </ul>
+          <ul className="mt-7 grid gap-4 sm:grid-cols-2">{linkedRows(tools)}</ul>
         </div>
       </section>
     </>

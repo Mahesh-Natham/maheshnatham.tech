@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
@@ -97,14 +98,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   ))}
                 </dd>
               </div>
-              {project.link ? (
+              {project.validation ? (
                 <div>
-                  <dt className="sr-only">Live site</dt>
-                  <dd>
-                    <Button href={project.link} variant="ghost">
-                      View project resources
-                      <ArrowUpRight size={14} aria-hidden />
-                    </Button>
+                  <dt className="eyebrow mb-1.5">Validation</dt>
+                  <dd className="text-ink">{project.validation}</dd>
+                </div>
+              ) : null}
+              {project.resources?.length ? (
+                <div>
+                  <dt className="eyebrow mb-2">Resources</dt>
+                  <dd className="flex flex-col items-start gap-2">
+                    {project.resources.map(({ href, label }) => (
+                      <Button key={href} href={href} variant="ghost" className="text-left">
+                        {label}
+                        <ArrowUpRight size={14} aria-hidden />
+                      </Button>
+                    ))}
                   </dd>
                 </div>
               ) : null}
@@ -134,6 +143,37 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </div>
         </div>
       </div>
+
+      {project.media?.length ? (
+        <section aria-labelledby="project-evidence" className="container-x mt-20">
+          <h2 id="project-evidence" className="mb-6 font-serif text-3xl">Project evidence</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {project.media.map((media) => (
+              <figure key={media.src} className="overflow-hidden rounded-lg border border-line bg-paper-2/60">
+                {media.kind === "image" ? (
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    width={media.width}
+                    height={media.height}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                ) : (
+                  <video aria-label={media.title} className="w-full bg-black" controls playsInline preload="none" poster={media.poster}>
+                    <source src={media.src} type="video/mp4" />
+                    {media.captions && <track kind="captions" src={media.captions} srcLang="en" label="English" default />}
+                  </video>
+                )}
+                <figcaption className="p-4 text-sm text-ink-2">
+                  <span className="eyebrow mb-2 block">{media.evidence}</span>
+                  {media.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <nav aria-label="More projects" className="container-x mt-24 grid gap-px border-t border-line pt-8 sm:grid-cols-2">
         <Link href={`/work/${prev.slug}`} className="group flex flex-col gap-1 py-4 sm:pr-8">

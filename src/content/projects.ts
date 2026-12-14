@@ -12,6 +12,15 @@
  * ------------------------------------------------------------------
  */
 
+export type ProjectMedia = {
+  src: string;
+  caption: string;
+  evidence: "Bench photo" | "Measured data" | "Simulation" | "Demo";
+} & (
+  | { kind: "image"; alt: string; width: number; height: number }
+  | { kind: "video"; title: string; poster: string; captions?: string }
+);
+
 export interface Project {
   /** URL-safe identifier. Also the route: /work/[slug]. */
   slug: string;
@@ -32,8 +41,11 @@ export interface Project {
   tone: string;
   /** Larger card in the grid. */
   featured?: boolean;
-  /** External link (repo, paper, product page). Optional. */
-  link?: string;
+  /** Public resources, in display order. */
+  resources?: { label: string; href: string }[];
+  /** Media cleared for public use. No placeholder entries. */
+  media?: ProjectMedia[];
+  validation?: "Bench tested" | "Simulation only";
   /** Long-form case study. Rendered on the detail page. */
   body: {
     challenge: string;
@@ -56,7 +68,11 @@ export const projects: Project[] = [
     // cover: "/images/projects/grid-inverter.jpg",
     tone: "#2b3a4a",
     featured: true,
-    link: "https://github.com/Mahesh-Natham/TPGCI",
+    validation: "Bench tested",
+    resources: [
+      { label: "Read the IEEE SEFET paper", href: "https://ieeexplore.ieee.org/document/11687048/" },
+      { label: "Browse the early TPGCI code", href: "https://github.com/Mahesh-Natham/TPGCI" },
+    ],
     body: {
       challenge:
         "The lab needed a research-grade bidirectional inverter that could push and pull power from the grid with low distortion, and that could be reprogrammed quickly as control algorithms evolved. Off-the-shelf units were closed boxes; the platform had to be fully open, from gate drive to firmware.",
@@ -107,6 +123,7 @@ export const projects: Project[] = [
     role: "Control design and power stage sizing",
     tags: ["AFE", "Controller design", "MATLAB / Simulink", "Thermal"],
     // cover: "/images/projects/afe.jpg",
+    validation: "Simulation only",
     tone: "#8a7a3a",
     featured: true,
     body: {

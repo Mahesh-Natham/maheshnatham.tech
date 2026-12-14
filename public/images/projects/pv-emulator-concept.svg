@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310">
+  <rect width="900" height="310" rx="14" fill="#f6f4ef"/>
+  <g font-family="system-ui,sans-serif" fill="#223242">
+    <text x="40" y="50" font-size="26" font-weight="700">PV emulator test workflow</text>
+    <text x="40" y="79" font-size="16">Concept illustration · No measured data</text>
+  </g>
+  <g fill="#fffdf8" stroke="#607667" stroke-width="2">
+    <rect x="40" y="119" width="220" height="94" rx="8"/>
+    <rect x="340" y="119" width="220" height="94" rx="8"/>
+    <rect x="640" y="119" width="220" height="94" rx="8"/>
+  </g>
+  <g fill="none" stroke="#48654f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M277 166H318m-8-8 8 8-8 8M577 166H618m-8-8 8 8-8 8"/>
+  </g>
+  <g fill="#223242" font-family="system-ui,sans-serif" text-anchor="middle">
+    <g font-size="22" font-weight="650"><text x="150" y="155">Solar profile</text><text x="450" y="155">PV emulator</text><text x="750" y="155">Inverter under test</text></g>
+    <g font-size="15"><text x="150" y="182">Irradiance &amp; temperature</text><text x="450" y="182">Programmable DC output</text><text x="750" y="182">Record test results</text></g>
+  </g>
+</svg>

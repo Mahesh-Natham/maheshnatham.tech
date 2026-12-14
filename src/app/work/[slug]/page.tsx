@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
@@ -46,6 +47,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
 
+  const benchPhoto = project.media?.find((media) => media.kind === "image" && media.src === project.cover);
+  const remainingMedia = project.media?.filter((media) => media !== benchPhoto);
+
   const sections = [
     { label: "Challenge", body: project.body.challenge },
     { label: "Approach", body: project.body.approach },
@@ -56,9 +60,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <article className="pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="container-x">
         <Reveal as="header">
-          <Link href="/#work" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
+          <Link href="/work/" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
-            Selected work
+            All projects
           </Link>
 
           <div className="mt-10 flex items-center gap-3">
@@ -70,7 +74,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <p className="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-ink-2 md:text-2xl">{project.summary}</p>
         </Reveal>
 
-        {project.slug === "afe-converter" || project.slug === "bidirectional-grid-inverter" ? (
+        {benchPhoto?.kind === "image" ? (
+          <Reveal className="mt-10 md:mt-14">
+            <figure className="overflow-hidden rounded-lg border border-line bg-paper-2/60">
+              <a href={benchPhoto.src} className="block" aria-label="Open the inverter bench photo at full size">
+                <Image src={benchPhoto.src} alt={benchPhoto.alt} width={benchPhoto.width} height={benchPhoto.height} sizes="100vw" className="h-auto w-full" />
+              </a>
+              <figcaption className="p-4 text-sm text-ink-2">{benchPhoto.caption}</figcaption>
+            </figure>
+          </Reveal>
+        ) : project.slug === "afe-converter" || project.slug === "bidirectional-grid-inverter" ? (
           <Reveal delay={0.1} className="mt-10 md:mt-14">
             <SystemDiagram type={project.slug === "afe-converter" ? "afe" : "inverter"} />
           </Reveal>
@@ -97,14 +110,28 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   ))}
                 </dd>
               </div>
-              {project.link ? (
+              {project.stage ? (
                 <div>
-                  <dt className="sr-only">Live site</dt>
-                  <dd>
-                    <Button href={project.link} variant="ghost">
-                      View project resources
-                      <ArrowUpRight size={14} aria-hidden />
-                    </Button>
+                  <dt className="eyebrow mb-1.5">Status</dt>
+                  <dd className="text-ink">{project.stage}</dd>
+                </div>
+              ) : null}
+              {project.validation ? (
+                <div>
+                  <dt className="eyebrow mb-1.5">Validation</dt>
+                  <dd className="text-ink">{project.validation}</dd>
+                </div>
+              ) : null}
+              {project.resources?.length ? (
+                <div>
+                  <dt className="eyebrow mb-2">Resources</dt>
+                  <dd className="flex flex-col items-start gap-2">
+                    {project.resources.map(({ href, label }) => (
+                      <Button key={href} href={href} variant="ghost" className="text-left">
+                        {label}
+                        <ArrowUpRight size={14} aria-hidden />
+                      </Button>
+                    ))}
                   </dd>
                 </div>
               ) : null}
@@ -134,6 +161,37 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </div>
         </div>
       </div>
+
+      {remainingMedia?.length ? (
+        <section aria-labelledby="project-evidence" className="container-x mt-20">
+          <h2 id="project-evidence" className="mb-6 font-serif text-3xl">Project evidence</h2>
+          <div className={remainingMedia.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid max-w-4xl gap-6"}>
+            {remainingMedia.map((media) => (
+              <figure key={media.src} className="overflow-hidden rounded-lg border border-line bg-paper-2/60">
+                {media.kind === "image" ? (
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    width={media.width}
+                    height={media.height}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                ) : (
+                  <video aria-label={media.title} className="w-full bg-black" controls playsInline preload="none" poster={media.poster}>
+                    <source src={media.src} type="video/mp4" />
+                    {media.captions && <track kind="captions" src={media.captions} srcLang="en" label="English" default />}
+                  </video>
+                )}
+                <figcaption className="p-4 text-sm text-ink-2">
+                  <span className="eyebrow mb-2 block">{media.evidence}</span>
+                  {media.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <nav aria-label="More projects" className="container-x mt-24 grid gap-px border-t border-line pt-8 sm:grid-cols-2">
         <Link href={`/work/${prev.slug}`} className="group flex flex-col gap-1 py-4 sm:pr-8">

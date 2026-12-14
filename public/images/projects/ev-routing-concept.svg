@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310">
+  <rect width="900" height="310" rx="14" fill="#f6f4ef"/>
+  <g font-family="system-ui,sans-serif" fill="#223242">
+    <text x="40" y="50" font-size="26" font-weight="700">Point-to-point EV routing</text>
+    <text x="40" y="79" font-size="16">Concept illustration · Not a measured or simulated result</text>
+  </g>
+  <path d="M116 205H784" fill="none" stroke="#787e86" stroke-width="4" stroke-dasharray="9 7"/>
+  <path d="M116 205 450 120 784 205" fill="none" stroke="#48654f" stroke-width="6"/>
+  <g fill="#f6f4ef" stroke="#48654f" stroke-width="4">
+    <circle cx="116" cy="205" r="13"/><circle cx="450" cy="120" r="13"/><circle cx="784" cy="205" r="13"/>
+  </g>
+  <g fill="#223242" font-family="system-ui,sans-serif" text-anchor="middle" font-size="21" font-weight="650">
+    <text x="116" y="253">Origin</text><text x="450" y="160">Charging stop</text><text x="784" y="253">Destination</text>
+    <text x="450" y="237" fill="#525e69" font-size="17" font-weight="400">Shortest route without charging</text>
+  </g>
+</svg>

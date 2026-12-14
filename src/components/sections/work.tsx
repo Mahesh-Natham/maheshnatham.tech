@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { projects, type Project } from "@/content/projects";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SystemDiagram } from "@/components/ui/system-diagram";
@@ -31,7 +32,13 @@ export function Work() {
               return (
                 <li key={slug}>
                   <article className="flex h-full flex-col rounded-md border border-line bg-paper-2/55 p-4 sm:p-6">
-                    <SystemDiagram type={type} />
+                    {project.cover ? (
+                      <div className="relative aspect-[3/1] overflow-hidden rounded-md border border-line">
+                        <Image src={project.cover} alt="The grid-connected inverter and instruments on the lab bench." fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
+                      </div>
+                    ) : (
+                      <SystemDiagram type={type} />
+                    )}
                     <p className="eyebrow mt-6 text-accent">{label}</p>
                     <h3 className="mt-2 font-serif text-[1.65rem] leading-tight sm:text-3xl">{project.title}</h3>
                     <p className="mb-5 mt-3 text-base leading-relaxed text-ink-2">{project.summary}</p>

@@ -65,13 +65,24 @@ export const projects: Project[] = [
     role: "M.Tech thesis: hardware and control",
     client: "Mahindra University",
     tags: ["Power electronics", "PCB layout", "PR control", "STM32"],
-    // cover: "/images/projects/grid-inverter.jpg",
+    cover: "/images/projects/gci-bench-2025.webp",
     tone: "#2b3a4a",
     featured: true,
     validation: "Bench tested",
     resources: [
       { label: "Read the IEEE SEFET paper", href: "https://ieeexplore.ieee.org/document/11687048/" },
       { label: "Browse the early TPGCI code", href: "https://github.com/Mahesh-Natham/TPGCI" },
+    ],
+    media: [
+      {
+        kind: "image",
+        evidence: "Bench photo",
+        src: "/images/projects/gci-bench-2025.webp",
+        width: 1600,
+        height: 534,
+        alt: "Three-phase inverter stack, sensing boards, filter magnetics and oscilloscope on the lab bench.",
+        caption: "Mahindra University inverter development bench, February 2025. The published experiment used a 3 kW load on 10 kW-rated hardware.",
+      },
     ],
     body: {
       challenge:
@@ -123,7 +134,6 @@ export const projects: Project[] = [
     role: "Control design and power stage sizing",
     tags: ["AFE", "Controller design", "MATLAB / Simulink", "Thermal"],
     // cover: "/images/projects/afe.jpg",
-    validation: "Simulation only",
     tone: "#8a7a3a",
     featured: true,
     body: {

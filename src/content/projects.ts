@@ -15,7 +15,7 @@
 export type ProjectMedia = {
   src: string;
   caption: string;
-  evidence: "Bench photo" | "Measured data" | "Simulation" | "Demo";
+  evidence: "Bench photo" | "Measured data" | "Simulation" | "Demo" | "Concept diagram";
 } & (
   | { kind: "image"; alt: string; width: number; height: number }
   | { kind: "video"; title: string; poster: string; captions?: string }
@@ -24,12 +24,13 @@ export type ProjectMedia = {
 export const projectCategories = [
   { id: "power", title: "Power electronics and research" },
   { id: "industry", title: "Industry R&D" },
+  { id: "ev-research", title: "EV navigation research" },
   { id: "software", title: "Software and tools" },
 ] as const;
 
 export interface Project {
   category: (typeof projectCategories)[number]["id"];
-  stage?: "Published research" | "Source available";
+  stage?: "Published research" | "Source available" | "Research in progress";
   /** URL-safe identifier. Also the route: /work/[slug]. */
   slug: string;
   title: string;
@@ -179,16 +180,26 @@ export const projects: Project[] = [
     slug: "pv-array-emulator",
     category: "industry",
     title: "PV Array Emulator",
-    summary: "A programmable source for testing how inverters behave with solar-array-like inputs.",
+    summary: "Operator software for reproducing solar-panel behaviour as a repeatable input for inverter and MPPT tests.",
     year: "2025–2026",
-    role: "Test software and user interface",
+    role: "Operator interface and test software",
     client: "Silov Solutions",
-    tags: ["PV emulation", "LabVIEW", "Test equipment"],
+    tags: ["PV emulation", "I–V curves", "LabVIEW", "Test equipment"],
     tone: "#4a5a48",
+    media: [{
+      kind: "image",
+      evidence: "Concept diagram",
+      src: "/images/projects/pv-emulator-concept.svg",
+      width: 900,
+      height: 310,
+      alt: "A solar profile feeds the programmable DC emulator, which supplies an inverter under test. Measurements return to the operator.",
+      caption: "Test workflow: set the PV conditions, run the inverter test, and record the result. The diagram is illustrative, not a measurement.",
+    }],
     body: {
-      challenge: "A physical solar array makes identical input conditions difficult to reproduce across trials.",
-      approach: "I worked on the operator interface and test software for the emulator.",
-      outcome: "The setup provided a controllable test input for inverter evaluation.",
+      challenge: "Sunlight and temperature vary outdoors, so testing an inverter against the same solar conditions twice can be difficult.",
+      approach: "I worked on the operator software for setting PV profiles, viewing current–voltage curves and recording results. The emulator gives the inverter a programmable DC input so tests can exercise repeatable irradiance and temperature scenarios.",
+      outcome: "The software supports a repeatable workflow for inverter and maximum power point tracking (MPPT) evaluation. This case study describes the workflow, not measured accuracy or a hardware release.",
+      highlights: ["PV profile setup", "I–V curve display", "Test results and data export"],
     },
   },
   {
@@ -243,20 +254,29 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "zeno-whiteboard",
-    category: "software",
-    stage: "Source available",
-    title: "Zeno Whiteboard",
-    summary: "An infinite canvas for engineering diagrams, notes and project planning.",
-    year: "2026",
-    role: "Personal software project",
-    tags: ["React", "Konva", "Rich-text editing"],
-    tone: "#4a3a5a",
-    resources: [{ label: "View Zeno on GitHub", href: "https://github.com/Mahesh-Natham/Zeno-White-Board" }],
+    slug: "ev-point-to-point-navigation",
+    category: "ev-research",
+    stage: "Research in progress",
+    title: "Point-to-Point Navigation for Electric Vehicles",
+    summary: "Research on planning an EV route from origin to destination when battery charge and charging availability constrain the trip.",
+    year: "2026–present",
+    role: "Research and simulation development",
+    tags: ["EV routing", "Route planning", "Charging constraints"],
+    tone: "#4a5a48",
+    media: [{
+      kind: "image",
+      evidence: "Concept diagram",
+      src: "/images/projects/ev-routing-concept.svg",
+      width: 900,
+      height: 310,
+      alt: "An illustrative origin-to-destination route passes through a charging stop; a separate dashed path shows the unconstrained shortcut.",
+      caption: "Concept only: a longer route can be the feasible choice if the shortest path exceeds available battery energy.",
+    }],
     body: {
-      challenge: "Hardware projects use diagrams, task boards and notes together, but they often end up in separate tools.",
-      approach: "Zeno places connected shapes, sticky notes, Kanban boards and rich-text documents on the same canvas. The project uses React and Konva for canvas rendering and Tiptap for document editing.",
-      outcome: "The repository contains the project source. This entry is a project overview, not a claim of production deployment.",
+      challenge: "The shortest path to a destination may not be drivable if the available battery energy or charging options make it infeasible.",
+      approach: "Earlier waypoint work built a start-to-destination route in LabVIEW. The current research extends the problem to EV route feasibility by considering battery state of charge and charging availability when comparing candidate routes.",
+      outcome: "Research and simulation work is in progress. The earlier waypoint prototype and the current routing study are separate; this case study does not claim on-road or vehicle-level validation.",
+      highlights: ["Origin-to-destination routing", "Battery and charging constraints", "Simulation-stage research"],
     },
   },
 ];

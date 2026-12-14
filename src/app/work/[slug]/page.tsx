@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       {remainingMedia?.length ? (
         <section aria-labelledby="project-evidence" className="container-x mt-20">
           <h2 id="project-evidence" className="mb-6 font-serif text-3xl">Project evidence</h2>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className={remainingMedia.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid max-w-4xl gap-6"}>
             {remainingMedia.map((media) => (
               <figure key={media.src} className="overflow-hidden rounded-lg border border-line bg-paper-2/60">
                 {media.kind === "image" ? (

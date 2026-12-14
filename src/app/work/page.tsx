@@ -18,7 +18,7 @@ export default function WorkIndex() {
       </Link>
       <h1 className="mt-6 font-serif text-5xl md:text-7xl">All projects</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-2">
-        Converter hardware and control, EV charging and test equipment, and the software I build alongside them.
+        Converter hardware and control, EV navigation research, and the tools I build for engineering and testing.
       </p>
       <nav aria-label="Project categories" className="mt-8 flex flex-wrap gap-4 text-sm font-medium text-accent">
         {projectCategories.map(({ id, title }) => <a key={id} href={`#${id}`} className="link-draw">{title}</a>)}

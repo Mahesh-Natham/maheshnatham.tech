@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <ChevronRight size={13} aria-hidden />
           <Link href="/work/" className="hover:text-ink">Projects</Link>
           <ChevronRight size={13} aria-hidden />
-          <Link href={`/work/#${category.id}`} className="rounded-md border border-line px-2 py-1 text-ink-2 hover:border-accent hover:text-accent">{category.title}</Link>
+          <Link href={`/work/#${category.id}`} className="rounded-full border border-line px-3 py-1 text-ink-2 hover:border-accent hover:text-accent">{category.title}</Link>
         </nav>
 
         <div className={leadImage?.kind === "image" ? "grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12" : ""}>
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
           {leadImage?.kind === "image" ? (
             <Reveal className="w-full max-w-lg lg:justify-self-end">
-              <figure className="overflow-hidden rounded-xl border border-line bg-paper-2/60" data-project-lead>
+              <figure className="card overflow-hidden shadow-md" data-project-lead>
                 <a href={leadImage.src} className="flex min-h-36 items-center justify-center bg-paper/70 px-3 py-3 focus-visible:outline-2 focus-visible:outline-accent sm:px-4" aria-label={`Open image: ${leadImage.alt}`}>
                   <Image src={leadImage.src} alt={leadImage.alt} width={leadImage.width} height={leadImage.height} sizes="(min-width: 1024px) 512px, 100vw" className="block h-auto max-h-[17rem] w-full object-contain" />
                 </a>
@@ -156,7 +156,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             ))}
 
             {project.body.highlights?.length ? (
-              <Reveal className="mt-4 rounded-lg border border-line bg-paper-2/60 p-6 md:p-8">
+              <Reveal className="card mt-4 p-6 md:p-8">
                 <p className="eyebrow mb-4">Technical highlights</p>
                 <ul className="grid gap-4 sm:grid-cols-3">
                   {project.body.highlights.map((h) => (
@@ -176,7 +176,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <h2 id="project-evidence" className="mb-6 text-3xl">Technical figures</h2>
           <div className={remainingMedia.length > 1 ? "grid max-w-4xl gap-4 sm:grid-cols-2" : "grid max-w-xl gap-4"}>
             {remainingMedia.map((media) => (
-              <figure key={media.src} className="overflow-hidden rounded-lg border border-line bg-paper-2/60">
+              <figure key={media.src} className="card overflow-hidden">
                 {media.kind === "image" ? (
                   <a href={media.src} className="flex h-44 items-center justify-center bg-paper/75 p-3 focus-visible:outline-2 focus-visible:outline-accent sm:h-48" aria-label={`Open image: ${media.alt}`}>
                     <Image

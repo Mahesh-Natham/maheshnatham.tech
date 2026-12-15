@@ -85,24 +85,30 @@ export function Header() {
     <>
       <m.header
         initial={false}
-        animate={{ y: hidden ? "-100%" : 0 }}
+        animate={{ y: hidden ? "-130%" : 0 }}
         transition={{ duration: 0.4, ease: EASE_OUT }}
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
-          scrolled || open ? "border-b border-line bg-paper/85 backdrop-blur-md" : "border-b border-transparent",
-        )}
+        className="fixed inset-x-0 top-0 z-50 pt-3"
       >
-        <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between md:h-20">
+        <div className="container-x">
+        <nav
+          aria-label="Primary"
+          className={cn(
+            "flex h-14 items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500 md:h-16 md:pl-6",
+            scrolled || open
+              ? "border-line bg-paper/80 shadow-md backdrop-blur-xl backdrop-saturate-150"
+              : "border-line/70 bg-paper/70 shadow-sm backdrop-blur-xl",
+          )}
+        >
           <BrandSocials />
 
-          <div className="hidden items-center gap-6 lg:flex xl:gap-8">
-            <ul className="flex items-center gap-5 xl:gap-7">
+          <div className="hidden items-center gap-3 lg:flex xl:gap-4">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={!item.href.startsWith("/#") && isActive(item.href) ? "page" : undefined}
-                    className={cn("link-draw text-sm text-ink-2 transition-colors hover:text-ink", isActive(item.href) && "text-ink")}
+                    className={cn("rounded-full px-3 py-2 text-sm text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink", isActive(item.href) && "text-ink")}
                   >
                     {item.label}
                   </Link>
@@ -127,6 +133,7 @@ export function Header() {
             </button>
           </div>
         </nav>
+        </div>
       </m.header>
 
       <AnimatePresence>
@@ -141,7 +148,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-20 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-24 lg:hidden"
           >
             <ul className="container-x flex flex-col gap-2">
               {navigation.map((item, i) => (

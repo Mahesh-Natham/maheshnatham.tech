@@ -12,17 +12,17 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 border-t border-line py-24 md:py-32 [--paper:#f6f3ee] [--ink:#14161a] bg-ink text-paper dark:bg-paper-3 dark:[--paper:#f1ede6]"
+      className="container-x scroll-mt-24 py-20 md:py-28"
     >
-      <div className="container-x">
+      <div className="night-panel rounded-[1.75rem] px-6 py-14 sm:px-10 md:py-20 lg:px-14 [--paper:var(--night-ink)] [--accent-2:var(--night-accent)]">
         <Reveal className="flex items-center gap-3 mb-8">
           <span className="font-mono text-xs text-accent-2 tabular-nums">07</span>
-          <span className="h-px w-8 bg-paper/20" aria-hidden />
+          <span className="h-px w-10 bg-paper/20" aria-hidden />
           <span className="eyebrow text-paper/60">Contact</span>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <h2 id="contact-title" className="max-w-3xl text-4xl leading-[1.05] md:text-6xl">
+          <h2 id="contact-title" className="max-w-3xl text-4xl leading-[1.04] text-night-ink md:text-6xl">
             Working on converters, EV charging or real-time controls? Let’s talk.
           </h2>
         </Reveal>

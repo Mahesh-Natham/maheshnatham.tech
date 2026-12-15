@@ -3,51 +3,70 @@
 /* ------------------------------------------------------------------
    Design tokens
    ------------------------------------------------------------------
-   Palette rationale (color psychology):
-   - Paper (warm ivory): lower visual fatigue than pure white, signals
-     craft, approachability and "considered" work.
-   - Ink (deep charcoal-blue): authority and focus without the harshness
-     of #000. Slight blue undertone reads as trustworthy.
-   - Oxblood (desaturated deep red): confidence and energy, but darkened
-     and muted so it feels editorial and premium rather than aggressive.
-     Used sparingly for emphasis so it never competes with content.
-   - Sage (muted green): calm, balance and trust. Used for secondary
-     metadata (dates, tags) so it recedes behind primary content.
-   Dark mode keeps the same accents on warm charcoal so identity holds.
+   Premium refresh (Dec 2026):
+   - Paper: warm ivory, easier on the eyes than pure white.
+   - Ink: deep midnight blue for authority and focus.
+   - Copper accent: a nod to busbars and magnetics; used sparingly for
+     emphasis, links and calls to action.
+   - Night: the dark panel colour used by the hero and contact panels in
+     both themes, so the page opens and closes on the same note.
+   Text colours meet WCAG AA (4.5:1) on paper, paper-2 and surface.
 ------------------------------------------------------------------- */
 
 :root {
-  --paper: #f4f6f7;
-  --paper-2: #eaf0f2;
-  --paper-3: #dce5e9;
-  --ink: #172530;
-  --ink-2: #3c4f5a;
-  --ink-3: #4f6571;
-  --line: #ccd8dd;
-  --accent: #765043;
-  --accent-2: #895e50;
-  --accent-soft: rgba(139, 46, 46, 0.1);
-  --sage: #6e7f6a;
-  --sage-soft: rgba(110, 127, 106, 0.14);
+  --paper: #f7f6f2;
+  --paper-2: #f0eee8;
+  --paper-3: #e6e3da;
+  --surface: #ffffff;
+  --ink: #0e1a22;
+  --ink-2: #3a4752;
+  --ink-3: #5b6670;
+  --line: #e0dcd2;
+  --line-strong: #cbc6b9;
+  --accent: #9c4f28;
+  --accent-2: #b8653a;
+  --accent-soft: rgba(156, 79, 40, 0.09);
+  --sage: #476553;
+  --sage-soft: rgba(71, 101, 83, 0.11);
 
-  --radius: 0.375rem;
+  --night: #0b131a;
+  --night-2: #111d26;
+  --night-ink: #eef2f4;
+  --night-ink-2: #b4c0c8;
+  --night-line: rgba(238, 242, 244, 0.12);
+  --night-accent: #e8a06c;
+
+  --shadow-sm: 0 1px 2px rgba(14, 26, 34, 0.04), 0 2px 6px rgba(14, 26, 34, 0.04);
+  --shadow-md: 0 1px 2px rgba(14, 26, 34, 0.05), 0 12px 32px -12px rgba(14, 26, 34, 0.16);
+  --shadow-lg: 0 2px 4px rgba(14, 26, 34, 0.04), 0 28px 60px -24px rgba(14, 26, 34, 0.28);
+
+  --radius: 0.75rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .dark {
-  --paper: #15161a;
-  --paper-2: #1c1e23;
-  --paper-3: #25282e;
-  --ink: #f1ede6;
-  --ink-2: #c9c4bb;
-  --ink-3: #8b8780;
-  --line: #2e3138;
-  --accent: #c9615f;
-  --accent-2: #d97a78;
-  --accent-soft: rgba(201, 97, 95, 0.14);
-  --sage: #9fb29a;
-  --sage-soft: rgba(159, 178, 154, 0.14);
+  --paper: #0a0f14;
+  --paper-2: #0f161d;
+  --paper-3: #17212a;
+  --surface: #111a22;
+  --ink: #eef2f4;
+  --ink-2: #b6c0c7;
+  --ink-3: #8f9ba4;
+  --line: #1f2a33;
+  --line-strong: #2e3b46;
+  --accent: #e8a06c;
+  --accent-2: #f0b385;
+  --accent-soft: rgba(232, 160, 108, 0.12);
+  --sage: #9ec2aa;
+  --sage-soft: rgba(158, 194, 170, 0.12);
+
+  --night: #0d151c;
+  --night-2: #132029;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 60px -24px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
@@ -58,6 +77,14 @@
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-ink: var(--night-ink);
+  --color-night-ink-2: var(--night-ink-2);
+  --color-night-line: var(--night-line);
+  --color-night-accent: var(--night-accent);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
@@ -65,12 +92,16 @@
   --color-sage-soft: var(--sage-soft);
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
 
   --ease-out-expo: var(--ease-out-expo);
   --ease-in-out-quart: var(--ease-in-out-quart);
@@ -157,15 +188,17 @@
   h4 {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   h1,
   h2 {
-    font-family: var(--font-heading), var(--font-sans), sans-serif;
-    font-weight: 500;
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
     font-feature-settings: normal;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
   }
 
   p {
@@ -224,20 +257,86 @@
     width: 200%;
     height: 200%;
     z-index: 60;
-    opacity: 0.035;
+    opacity: 0.025;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: var(--animate-grain);
   }
   .dark &::after {
     mix-blend-mode: screen;
-    opacity: 0.05;
+    opacity: 0.035;
+  }
+}
+
+/* Raised surface used by cards. Lifts gently on hover when interactive. */
+@utility card {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@utility card-hover {
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    box-shadow 0.5s var(--ease-out-expo),
+    border-color 0.3s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
   @media (prefers-reduced-motion: reduce) {
-    &::after {
-      animation: none;
+    &:hover,
+    &:focus-visible {
+      transform: none;
     }
   }
+}
+
+/* The dark "night" panel shared by the hero and contact sections. */
+@utility night-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--night-ink);
+  background-color: var(--night);
+  background-image:
+    radial-gradient(60% 80% at 85% 0%, rgba(232, 160, 108, 0.22) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(92, 160, 170, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
+  border: 1px solid var(--night-line);
+  box-shadow: var(--shadow-lg);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(238, 242, 244, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238, 242, 244, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+  }
+}
+
+/* Small rounded label, e.g. for availability. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* Gradient hairline used between major sections. */
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
 /* Faint editorial grid lines behind sections. */

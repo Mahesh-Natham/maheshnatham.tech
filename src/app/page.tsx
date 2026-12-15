@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/hero";
-import { Work } from "@/components/sections/work";
-import { About } from "@/components/sections/about";
-import { Research } from "@/components/sections/research";
-import { Journal } from "@/components/sections/journal";
-import { Contact } from "@/components/sections/contact";
+import { Intro } from "@/components/home/intro";
+import { Readings } from "@/components/home/readings";
+import { Systems } from "@/components/home/systems";
+import { Method } from "@/components/home/method";
+import { Research } from "@/components/home/research";
+import { Path } from "@/components/home/path";
+import { Toolkit } from "@/components/home/toolkit";
+import { Writing } from "@/components/home/writing";
+import { Reach } from "@/components/home/reach";
 
-/**
- * Home. Sections are ordered as a narrative: who (hero), proof (work),
- * depth (about), credibility (research), voice (journal), action (contact).
- */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Work />
-      <About />
+      <Intro />
+      <Readings />
+      <Systems />
+      <Method />
       <Research />
-      <Journal />
-      <Contact />
+      <Path />
+      <Toolkit />
+      <Writing />
+      <Reach />
     </>
   );
 }

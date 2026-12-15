@@ -1,37 +1,40 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
-import { PostRow } from "@/components/ui/post-row";
-import { Reveal } from "@/components/motion/reveal";
+import { PostCard } from "@/components/site/post-card";
 
 export const metadata: Metadata = {
-  title: "Engineering Blog",
+  title: "Writing",
   alternates: { canonical: "/blog/" },
-  description: "Professional posts on power electronics, embedded systems, testing and learning to use AI in engineering.",
+  description: "Posts by Durga Mahesh Natham on power electronics, control, embedded systems, bench testing and using AI in engineering work.",
 };
 
 export default async function BlogIndexPage() {
   const posts = await getAllPosts();
 
   return (
-    <div className="container-x pb-24 pt-32 md:pb-32 md:pt-44">
-      <Reveal as="header" className="mb-16 max-w-3xl md:mb-24">
-        <p className="eyebrow mb-5">Blog</p>
-        <h1 className="text-5xl leading-[1.02] md:text-7xl">Engineering Blog</h1>
-        <p className="mt-6 text-lg text-ink-2">
-          Practical notes on hardware, control, bench testing and what I’m learning about AI in engineering. When a post also appears on LinkedIn, I’ll link to the original.
+    <div className="frame pb-28 pt-32 md:pb-40 md:pt-44">
+      <header className="enter max-w-4xl">
+        <p className="readout flex items-center gap-3 text-fg-3">
+          <span className="text-volt">Writing</span>
+          <span className="h-px w-8 bg-rule-2" />
+          {posts.length} {posts.length === 1 ? "post" : "posts"}
         </p>
-      </Reveal>
+        <h1 className="mt-6 text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.92] tracking-[-0.05em]">
+          Notes from the bench<span className="text-volt">.</span>
+        </h1>
+        <p className="mt-7 max-w-2xl text-xl leading-relaxed text-fg-2">
+          Control tuning, board layout and test rigs, explained the way I wish they had been explained to me. Posts that started on LinkedIn link back to the original.
+        </p>
+      </header>
 
-      {posts.length > 0 ? (
-        <ul className="border-b border-line">
-          {posts.map((post, i) => (
-            <PostRow key={post.slug} post={post} delay={Math.min(i, 4) * 0.06} />
+      {posts.length ? (
+        <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {posts.map((post) => (
+            <PostCard key={post.slug} post={post} headingLevel="h2" />
           ))}
-        </ul>
+        </div>
       ) : (
-        <p className="border-t border-line pt-8 text-ink-3">
-          No posts yet.
-        </p>
+        <p className="mt-16 text-fg-2">The first post is on its way.</p>
       )}
     </div>
   );

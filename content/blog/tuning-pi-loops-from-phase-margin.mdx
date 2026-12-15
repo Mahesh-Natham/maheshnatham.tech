@@ -19,12 +19,19 @@ with a PWM and sampling delay of roughly one and a half switching periods. Model
 
 ## Pick targets, then derive gains
 
-Two numbers define the loop:
+Choose a crossover frequency $f_c$ and a phase-margin target $\phi_m$ together. One tenth of the switching frequency is a starting guess for crossover, not a rule. At $f_c$, the $RL$ plant contributes a lag of $\tan^{-1}(2\pi f_c L/R)$ and the delay contributes $360^\circ f_c T_d$, where $T_d$ is the delay in seconds. A conventional PI controller with positive gains adds lag, so it cannot recover phase that the plant and delay have already used.
 
-- **Crossover frequency** $f_c$: I aim for one tenth of the switching frequency as a starting point. For 10 kHz switching that is 1 kHz.
-- **Phase margin** $\phi_m$: 45 to 60 degrees. Lower is faster but rings; higher is sluggish.
+### Worked example: check the phase budget first
 
-With a PI controller $G_c(s) = K_p + K_i / s$, set the open-loop gain to unity at $f_c$ and the phase to $-180^\circ + \phi_m$. Two equations, two unknowns. You get $K_p$ and $K_i$ analytically. No guessing.
+Take an illustrative plant with $L = 1\,\mathrm{mH}$, $R = 0.10\,\Omega$, and a pure delay of $150\,\mu\mathrm{s}$ (1.5 switching periods at 10 kHz). At a 1 kHz crossover the plant contributes about $89.1^\circ$ of lag and the delay adds $54^\circ$. That leaves at most $36.9^\circ$ of phase margin, even before adding integral action. A $45^\circ$ to $60^\circ$ target is not feasible at that crossover with this PI controller.
+
+At 500 Hz, the plant and delay contribute $88.2^\circ$ and $27^\circ$. For a $50^\circ$ margin the loop phase must be $-130^\circ$, leaving about $14.8^\circ$ of lag for the PI. Set the loop gain to one at crossover and solve for the PI gains:
+
+$$
+K_p \approx 3.039\,\mathrm{V/A}, \qquad K_i \approx 2526.3\,\mathrm{V/(A\cdot s)}.
+$$
+
+Substituting the gains back into the model gives unity gain and about $-130^\circ$ at 500 Hz. These values are calculated for the example plant. They are not measured results or the inverter’s firmware gains.
 
 ## Check it in Simulink before touching the board
 

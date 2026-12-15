@@ -11,9 +11,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { site } from "@/content/site";
 import { mdxComponents } from "@/components/mdx/mdx-components";
-import { ReadingProgress } from "@/components/motion/reading-progress";
-import { Reveal } from "@/components/motion/reveal";
-import { Tag } from "@/components/ui/tag";
+import { ProgressBar } from "@/components/site/progress-bar";
 import { formatDate } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -66,60 +64,59 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
   return (
     <>
-      <ReadingProgress />
+      <ProgressBar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className="container-x pb-24 pt-32 md:pb-32 md:pt-40">
-        <Reveal as="header" className="mx-auto max-w-3xl">
-          <Link href="/blog/" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
-            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
-            Back to the blog
+      <article className="frame pb-28 pt-28 md:pb-40 md:pt-36">
+        <div className="mx-auto max-w-3xl">
+          <Link href="/blog/" className="group readout inline-flex items-center gap-2 text-fg-3 transition-colors hover:text-fg">
+            <ArrowLeft size={14} className="transition-transform duration-500 group-hover:-translate-x-1" aria-hidden />
+            All writing
           </Link>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-3">
-            <time dateTime={post.date} className="text-sage">
-              {formatDate(post.date)}
-            </time>
-            <span aria-hidden>&middot;</span>
-            <span>{post.readingTime}</span>
+          <header className="enter mt-12">
+            <p className="readout flex flex-wrap items-center gap-x-3 gap-y-2 text-fg-3">
+              <time dateTime={post.date} className="text-volt">
+                {formatDate(post.date)}
+              </time>
+              <span>{post.readingTime}</span>
+            </p>
+            <h1 className="mt-6 text-[clamp(2.3rem,5.4vw,4.4rem)] leading-[1] tracking-[-0.045em]">{post.title}</h1>
+            {post.summary ? <p className="mt-7 text-xl leading-relaxed text-fg-2">{post.summary}</p> : null}
+            {post.tags.length ? (
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {post.tags.map((t) => (
+                  <li key={t} className="readout rounded-md border border-rule-2 px-2 py-1 text-fg-3">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </header>
+
+          <div className="article mt-14 border-t border-rule pt-10">
+            <MDXRemote
+              source={post.content}
+              components={mdxComponents}
+              options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, rehypeKatex] } }}
+            />
           </div>
 
-          <h1 className="mt-5 text-4xl leading-[1.05] md:text-6xl">{post.title}</h1>
-          {post.summary ? <p className="mt-6 font-serif text-xl leading-relaxed text-ink-2 md:text-2xl">{post.summary}</p> : null}
-
-          {post.tags.length ? (
-            <div className="mt-8 flex flex-wrap gap-1.5">
-              {post.tags.map((t) => (
-                <Tag key={t} tone="sage">
-                  {t}
-                </Tag>
-              ))}
-            </div>
-          ) : null}
-        </Reveal>
-
-        <Reveal delay={0.1} className="prose mx-auto mt-16 max-w-3xl">
-          <MDXRemote
-            source={post.content}
-            components={mdxComponents}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, rehypeKatex] } }}
-          />
-        </Reveal>
-
-        <footer className="mx-auto mt-20 max-w-3xl border-t border-line pt-8">
-          {post.linkedinUrl ? (
-            <a href={post.linkedinUrl} className="link-draw mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-              View the original LinkedIn post <ArrowUpRight size={14} aria-hidden />
-            </a>
-          ) : null}
-          <p className="text-sm text-ink-3">
-            Written by <span className="text-ink">{site.name}</span>. Thoughts or corrections?{" "}
-            <a href={`mailto:${site.email}`} className="link-draw text-ink">
-              Send a note
-            </a>
-            .
-          </p>
-        </footer>
+          <footer className="mt-20 rounded-[1.25rem] border border-rule bg-panel p-7">
+            {post.linkedinUrl ? (
+              <a href={post.linkedinUrl} className="readout mb-5 inline-flex items-center gap-2 text-volt">
+                Original post on LinkedIn <ArrowUpRight size={14} aria-hidden />
+              </a>
+            ) : null}
+            <p className="text-fg-2">
+              Spotted a mistake or want to compare notes?{" "}
+              <a href={`mailto:${site.email}`} className="text-fg underline decoration-volt underline-offset-4">
+                Write to {site.shortName.split(" ")[0]}
+              </a>
+              .
+            </p>
+          </footer>
+        </div>
       </article>
     </>
   );

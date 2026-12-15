@@ -1,14 +1,16 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="container-x flex flex-1 flex-col items-start justify-center py-40">
-      <p className="eyebrow mb-5">404</p>
-      <h1 className="max-w-2xl text-5xl leading-[1.02] md:text-7xl">This page has wandered off the grid.</h1>
-      <p className="mt-6 max-w-md text-lg text-ink-2">The link may be old, or the page may have moved. Either way, the front page is a good place to start.</p>
-      <Button href="/" className="mt-10">
-        Back to home
-      </Button>
+    <div className="frame graticule flex flex-1 flex-col justify-center py-40">
+      <p className="readout text-volt">Error 404 · No signal</p>
+      <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,7vw,6rem)] leading-[0.95] tracking-[-0.05em]">
+        Nothing is connected <span className="text-fg-3">at this address.</span>
+      </h1>
+      <p className="mt-6 max-w-md text-lg text-fg-2">The link may be out of date. The home page lists everything that is here.</p>
+      <Link href="/" className="mt-10 w-fit rounded-full bg-volt px-6 py-3.5 font-semibold text-void transition-colors hover:bg-volt-2">
+        Go to the home page
+      </Link>
     </div>
   );
 }

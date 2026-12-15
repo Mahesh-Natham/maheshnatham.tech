@@ -1,81 +1,43 @@
 /**
- * ------------------------------------------------------------------
- * SITE CONFIGURATION
- * ------------------------------------------------------------------
- * This is the single source of truth for all personal content shown on
- * the site. Swap the placeholder values below for your own and every
- * section (hero, about, contact, footer, metadata) updates automatically.
- *
- * Nothing in `src/components` hard-codes personal information.
- * ------------------------------------------------------------------
+ * Facts about Mahesh used across the site. Components read from here and
+ * from projects.ts; no personal details are hard-coded elsewhere.
  */
 
 export const site = {
-  /** Your full name. Used in the hero, header wordmark, and metadata. */
   name: "Durga Mahesh Natham",
-
-  /** Short name used in the header wordmark where space is tight. */
   shortName: "Mahesh Natham",
-
-  /** Short, professional title. Appears under the name in the hero. */
-  role: "Power Electronics Hardware Engineer",
+  role: "Power Electronics Engineer",
   currentRole: "Technical Engineer, Power Electronics R&D",
   affiliation: "Silov Solutions Pvt Ltd",
-
-  /**
-   * One-line positioning statement. Written for scanning, not reading.
-   * Aim for ~12 words. Appears large in the hero.
-   */
-  tagline: "Power electronics, with AI in the workflow.",
-
-  /** Where you are based. Shown in the hero meta and footer. */
   location: "India",
-
-  /** Availability line. Set to an empty string to hide. */
+  timeZone: "Asia/Kolkata",
   availability: "Open to power electronics R&D roles in Europe",
-
-  /** Canonical production URL. Used for metadata, sitemap and OG tags. */
   url: "https://www.maheshnatham.tech",
-
-  /** Public email. The contact section links to this with mailto. */
   email: "maheshnatham22@gmail.com",
-
-  /** Path under /public to a downloadable CV. Set to an empty string to hide the button. */
-  resume: "",
-
-  /** Phone, shown in the contact section. Set to an empty string to hide. */
-  phone: "" as string,
-
-  /** Social links. Add or remove entries freely; icons resolve by `id`. */
   socials: [
     { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/mahesh-natham" },
     { id: "github", label: "GitHub", href: "https://github.com/Mahesh-Natham" },
     { id: "twitter", label: "X", href: "https://x.com/Mahesh_Natham" },
-    { id: "mail", label: "Email", href: "mailto:maheshnatham22@gmail.com" },
   ] satisfies SocialLink[],
-
-  /** SEO defaults. Keep description under ~155 characters. */
   seo: {
-    title: "Durga Mahesh Natham | Power Electronics & EV R&D",
+    title: "Durga Mahesh Natham · Power Electronics Engineer",
     description:
-      "Power electronics hardware, EV charging and embedded control. Durga Mahesh Natham explores AI-assisted design, code review and testing.",
+      "Inverters, EV charging test hardware and embedded control, designed and brought up on the bench by power electronics engineer Durga Mahesh Natham.",
     keywords: [
-      "power electronics",
-      "hardware engineer",
+      "power electronics engineer",
       "grid-connected inverter",
-      "PCB design",
-      "control systems",
-      "MATLAB Simulink",
+      "EV charging",
+      "hardware-in-the-loop",
       "STM32",
-      "EVSE",
+      "PCB design",
+      "MATLAB Simulink",
       "Altium Designer",
     ],
-    /** Path relative to /public. Recommended 1200x630. */
     ogImage: "/images/og.png",
   },
 } as const;
 
-export type SocialId = "github" | "linkedin" | "twitter" | "dribbble" | "instagram" | "youtube" | "mail" | "scholar";
+export type SocialId = "github" | "linkedin" | "twitter";
 
 export interface SocialLink {
   id: SocialId;
@@ -83,67 +45,54 @@ export interface SocialLink {
   href: string;
 }
 
-/** Primary navigation. `href` values starting with `/#` scroll to sections on the home page. */
+/** Primary navigation. Hash links point at sections on the home page. */
 export const navigation = [
-  { label: "Work", href: "/#work" },
-  { label: "Industry", href: "/#industry" },
-  { label: "Tools", href: "/#tools" },
+  { label: "Systems", href: "/#systems" },
   { label: "Research", href: "/#research" },
-  { label: "About", href: "/#about" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Path", href: "/#path" },
+  { label: "Writing", href: "/blog/" },
 ] as const;
 
-/**
- * About section content.
- * `principles` renders as a numbered list; `tools` feeds the marquee.
- */
-export const about = {
-  heading: "Power electronics, from design to validation.",
-  paragraphs: [
-    "I design and test hardware for EV charging and grid-connected power systems. My work takes me from schematics and PCB layout through STM32 firmware, bring-up and bench validation.",
-    "I’m exploring how AI can help automate the repetitive parts of that work: setting up simulation sweeps, sorting through test logs and drafting reports from measurements. I want to spend less time on those steps and more time understanding why a design behaves the way it does.",
-    "I came to power electronics through a diploma in EEE, a B.Tech, and then an M.Tech at Mahindra University, where I ranked second. Teaching power electronics and autonomous EV labs taught me to explain the decisions behind a design, not just show the finished board.",
-    "I’m especially interested in EV powertrain, charging and hardware-in-the-loop roles in Europe.",
-  ],
-  principles: [
-    {
-      title: "Model first, then solder",
-      body: "Every controller starts as a Simulink model with loop gain tuned from phase margin and crossover targets. Hardware only begins once the simulation behaves.",
-    },
-    {
-      title: "Layout is part of the circuit",
-      body: "Separating power and signal layers, keeping gate loops tight and placing sensing carefully matter as much as the schematic. I treat PCB layout as a design task, not a drafting one.",
-    },
-    {
-      title: "Measure, do not assume",
-      body: "THD, efficiency and transient response are measured on the bench with a power analyser and scope, then fed back into the next iteration.",
-    },
-    {
-      title: "Firmware is half the hardware",
-      body: "I write the STM32 firmware for my own boards and understand the hardware-firmware interface well enough to debug either side.",
-    },
-  ],
+/** How Mahesh works, in three short statements. */
+export const method = [
+  {
+    code: "SIM",
+    title: "Simulate before switching",
+    body: "Controllers are tuned in Simulink against phase-margin and crossover targets, so the first power-up confirms a model rather than starting a guess.",
+  },
+  {
+    code: "PCB",
+    title: "Layout is circuit design",
+    body: "Power and signal get their own layers, gate loops stay small and sensing sits away from fast edges. The board is designed, not just routed.",
+  },
+  {
+    code: "LAB",
+    title: "Numbers come from the bench",
+    body: "Distortion, efficiency and transients are read off a power analyser and scope, and the firmware on the STM32 is written alongside the hardware it drives.",
+  },
+] as const;
+
+export const profile = {
+  portrait: "/images/about/mahesh-at-icpeev.jpg",
+  portraitAlt: "Durga Mahesh Natham seated beneath a screen announcing the ICPEEV-2024 conference at Mahindra University.",
   tools: [
-    { title: "Circuit & PCB design", items: ["Altium Designer", "EasyEDA", "LTspice"] },
-    { title: "Modelling & simulation", items: ["MATLAB", "Simulink", "Simscape", "PLECS"] },
-    { title: "Embedded development", items: ["STM32CubeIDE", "STM32CubeMonitor", "Embedded C", "ESP32"] },
-    { title: "Lab & validation", items: ["LabVIEW", "DOPSoft", "Oscilloscope", "Power analyser", "Hardware-in-the-loop"] },
-    { title: "Software development", items: ["VS Code", "Git", "Python", "TypeScript", "Rust"] },
-    { title: "AI tools I’m exploring", items: ["ChatGPT", "Codex", "Claude Code", "Gemini"] },
+    { title: "Circuit and PCB", items: ["Altium Designer", "EasyEDA", "LTspice"] },
+    { title: "Modelling", items: ["MATLAB", "Simulink", "Simscape", "PLECS"] },
+    { title: "Embedded", items: ["STM32CubeIDE", "STM32CubeMonitor", "Embedded C", "ESP32"] },
+    { title: "Lab", items: ["LabVIEW", "DOPSoft", "Oscilloscope", "Power analyser", "Hardware-in-the-loop"] },
+    { title: "Software", items: ["VS Code", "Git", "Python", "TypeScript", "Rust"] },
+    { title: "AI assistants", items: ["ChatGPT", "Codex", "Claude Code", "Gemini"] },
   ],
-  /** Path relative to /public. A portrait, ideally 4:5 ratio. Set to undefined to show a plain swatch. */
-  portrait: undefined as string | undefined, // e.g. "/images/portrait.jpg"
-  /** Short experience timeline. Newest first. */
+  /** Newest first. */
   experience: [
-    { period: "Jul 2025–present", role: "Technical Engineer, Power Electronics R&D", org: "Silov Solutions Pvt Ltd", detail: "EV charging and test hardware from schematic and PCB through bring-up and validation. Modbus and power-line interfaces; specifications and user documentation." },
-    { period: "Apr–Jun 2025", role: "R&D Engineer Intern", org: "Silov Solutions", detail: "Built a three-phase bidirectional inverter proof of concept using an STM32 Nucleo and an IGBT stack." },
-    { period: "Aug 2023–Apr 2025", role: "Teaching Assistant", org: "Mahindra University · École Centrale School of Engineering", detail: "Ran Power Electronics and Autonomous EV labs and wrote an STM32 timers lab manual." },
+    { period: "Jul 2025 – now", role: "Technical Engineer, Power Electronics R&D", org: "Silov Solutions Pvt Ltd", detail: "Designs EV charging and test hardware from schematic and PCB through bring-up and validation, including Modbus and power-line interfaces, specifications and user documentation." },
+    { period: "Apr – Jun 2025", role: "R&D Engineer Intern", org: "Silov Solutions", detail: "Built a proof of concept for a three-phase bidirectional inverter on an STM32 Nucleo driving an IGBT stack." },
+    { period: "Aug 2023 – Apr 2025", role: "Teaching Assistant", org: "Mahindra University, École Centrale School of Engineering", detail: "Led the Power Electronics and Autonomous EV labs and wrote the lab manual for STM32 timers." },
   ],
   education: [
-    { period: "2023–2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University · 2nd rank" },
-    { period: "2020–2023", role: "B.Tech, Electrical & Electronics Engineering", org: "Dhanekula Institute of Engineering & Technology" },
-    { period: "2017–2020", role: "Diploma, Electrical & Electronics Engineering", org: "Govt. Polytechnic, Vizianagaram" },
+    { period: "2023 – 2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University", note: "Ranked 2nd" },
+    { period: "2020 – 2023", role: "B.Tech, Electrical and Electronics Engineering", org: "Dhanekula Institute of Engineering and Technology" },
+    { period: "2017 – 2020", role: "Diploma, Electrical and Electronics Engineering", org: "Government Polytechnic, Vizianagaram" },
   ],
 } as const;
 

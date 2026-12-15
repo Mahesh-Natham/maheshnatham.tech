@@ -10,9 +10,9 @@ export async function Journal() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="journal" aria-labelledby="journal-title" className="scroll-mt-24 border-t border-line py-24 md:py-32">
+    <section id="journal" aria-labelledby="journal-title" className="scroll-mt-24 border-t border-line bg-paper-2 py-20 md:py-28">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading titleId="journal-title"
           index="06"
           eyebrow="Blog"
           title="Engineering notes and updates."
@@ -25,7 +25,7 @@ export async function Journal() {
           }
         />
 
-        <ul className="border-b border-line">
+        <ul className="card overflow-hidden px-2 md:px-4">
           {posts.map((post, i) => (
             <PostRow key={post.slug} post={post} delay={i * 0.08} />
           ))}

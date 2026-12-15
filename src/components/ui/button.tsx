@@ -13,8 +13,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        solid: "rounded-full bg-ink px-5 py-2.5 text-paper hover:bg-accent",
-        outline: "rounded-full border border-ink/30 px-5 py-2.5 text-ink hover:border-accent hover:text-accent",
+        solid: "rounded-full bg-ink px-5 py-2.5 text-paper shadow-sm hover:bg-accent",
+        outline: "rounded-full border border-line-strong bg-surface/60 px-5 py-2.5 text-ink hover:border-accent hover:text-accent",
+        accent: "rounded-full bg-night-accent px-5 py-2.5 font-semibold text-night shadow-[0_8px_24px_-8px_rgba(232,160,108,0.6)] hover:bg-[#f2b98f]",
+        glass: "rounded-full border border-night-line bg-white/5 px-5 py-2.5 text-night-ink backdrop-blur hover:border-night-accent hover:text-night-accent",
         ghost: "link-draw text-ink hover:text-accent",
       },
       size: {

@@ -29,7 +29,7 @@ export default function WorkIndex() {
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {projects.filter((project) => project.category === id).map((project) => (
               <li key={project.slug}>
-                <Link href={`/work/${project.slug}/`} className="group block h-full rounded-lg border border-line p-5 transition-colors hover:border-accent">
+                <Link href={`/work/${project.slug}/`} className="card card-hover group block h-full p-6">
                   <span className="eyebrow text-ink-3">{[project.year, project.stage ?? project.validation].filter(Boolean).join(" · ")}</span>
                   <h3 className="mt-2 font-serif text-xl text-ink group-hover:text-accent">{project.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-2">{project.summary}</p>

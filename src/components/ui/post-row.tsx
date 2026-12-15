@@ -11,10 +11,10 @@ import { formatDate } from "@/lib/utils";
  */
 export function PostRow({ post, delay = 0 }: { post: PostMeta; delay?: number }) {
   return (
-    <Reveal as="li" delay={delay} className="list-none border-t border-line">
+    <Reveal as="li" delay={delay} className="list-none border-t border-line first:border-t-0">
       <Link
         href={`/blog/${post.slug}`}
-        className="group grid gap-3 py-7 transition-colors md:grid-cols-12 md:items-baseline md:gap-8"
+        className="group -mx-2 grid gap-3 rounded-xl px-4 py-7 transition-colors hover:bg-paper-2/70 md:-mx-4 md:grid-cols-12 md:items-baseline md:gap-8 md:px-6"
       >
         <time dateTime={post.date} className="font-mono text-xs text-sage tabular-nums md:col-span-2">
           {formatDate(post.date)}

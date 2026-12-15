@@ -23,7 +23,7 @@ export default async function BlogIndexPage() {
       </Reveal>
 
       {posts.length > 0 ? (
-        <ul className="border-b border-line">
+        <ul className="card overflow-hidden px-2 md:px-4">
           {posts.map((post, i) => (
             <PostRow key={post.slug} post={post} delay={Math.min(i, 4) * 0.06} />
           ))}

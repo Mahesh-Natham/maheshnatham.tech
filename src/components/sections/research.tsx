@@ -20,9 +20,9 @@ export function Research() {
   ].filter((g) => g.items.length > 0);
 
   return (
-    <section id="research" aria-labelledby="research-title" className="scroll-mt-24 border-t border-line py-24 md:py-32">
+    <section id="research" aria-labelledby="research-title" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading titleId="research-title"
           index="05"
           eyebrow="Research"
           title="Publications and patents."
@@ -32,13 +32,13 @@ export function Research() {
         <div className={groups.length > 1 ? "grid gap-14 lg:grid-cols-2 lg:gap-10" : ""}>
           {groups.map((group, gi) => (
             <div key={group.label} className="min-w-0">
-              <Reveal delay={gi * 0.05} className="eyebrow mb-6 flex items-center gap-2">
+              <Reveal delay={gi * 0.05} className="eyebrow mb-5 flex items-center gap-2">
                 <group.icon size={13} className="text-accent" aria-hidden />
                 {group.label}
               </Reveal>
-              <ul className="border-b border-line">
+              <ul className="grid gap-4">
                 {group.items.map((item, i) => (
-                  <Reveal as="li" key={item.title} delay={gi * 0.05 + i * 0.06} className="list-none border-t border-line py-6">
+                  <Reveal as="li" key={item.title} delay={gi * 0.05 + i * 0.06} className="card list-none p-6 md:p-7">
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-mono text-xs text-ink-3 tabular-nums">{item.year}</span>
                       <Tag tone={item.status === "Published" ? "sage" : "accent"}>{item.status}</Tag>
@@ -54,8 +54,8 @@ export function Research() {
                     </h3>
                     <p className="mt-2 text-sm text-ink-3">{item.venue}</p>
                     {item.authors && <p className="mt-3 text-sm leading-relaxed text-ink-2">{item.authors}</p>}
-                    {item.credit && <p className="mt-2 font-mono text-xs text-accent">{item.credit}</p>}
-                    {item.doi && <a className="link-draw mt-2 inline-block break-all font-mono text-xs text-ink-2" href={`https://doi.org/${item.doi}`}>DOI {item.doi}</a>}
+                    {item.credit && <p className="mt-3 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[0.6875rem] text-accent">{item.credit}</p>}
+                    {item.doi && <a className="link-draw mt-3 block break-all font-mono text-xs text-ink-2" href={`https://doi.org/${item.doi}`}>DOI {item.doi}</a>}
                   </Reveal>
                 ))}
               </ul>

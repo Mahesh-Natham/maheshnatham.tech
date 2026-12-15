@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-labelledby="t d">
+<title id="t">Active front end power and control overview</title><desc id="d">Three-phase grid power passes through a grid filter and active rectifier to a regulated DC link. Current and voltage feedback feed the controller.</desc>
+<rect width="900" height="370" fill="#f3f6f2"/>
+<g font-family="system-ui,sans-serif" fill="#263940">
+<text x="36" y="46" font-size="25" font-weight="650">Power path and control</text>
+<text x="36" y="74" font-size="13" letter-spacing="1.2">ACTIVE FRONT END · SIMPLIFIED OVERVIEW</text>
+<g stroke="#778e81" fill="#fff"><rect x="36" y="108" width="172" height="67" rx="9"/><rect x="251" y="108" width="172" height="67" rx="9"/><rect x="466" y="108" width="172" height="67" rx="9"/><rect x="681" y="108" width="172" height="67" rx="9"/><rect x="313" y="244" width="274" height="56" rx="10"/></g>
+<g font-size="17" text-anchor="middle" font-weight="600"><text x="122" y="147">Three-phase grid</text><text x="337" y="147">Grid-side filter</text><text x="552" y="147">Active rectifier</text><text x="767" y="147">Regulated DC link</text><text x="450" y="278">Voltage and current PI loops</text></g>
+<g stroke="#577061" stroke-width="2" fill="none"><path d="M208 141h39m-7-5 7 5-7 5m183-5h39m-7-5 7 5-7 5m183-5h39m-7-5 7 5-7 5"/>
+<path d="M767 175v97H591m7-5-7 5 7 5M337 175v67m-5-7 5 7 5-7M552 244v-67m-5 7 5-7 5 7" stroke-dasharray="5 4"/></g>
+<text x="36" y="339" font-size="14" fill="#4b6259">Solid: power path  ·  Dashed: sensing and control  ·  Not a circuit schematic</text></g></svg>

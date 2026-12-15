@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { m, AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { navigation, site } from "@/content/site";
+import { BrandSocials } from "@/components/layout/brand-socials";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -76,7 +77,8 @@ export function Header() {
 
   const isActive = (href: string) => {
     if (href.startsWith("/#")) return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
+    const route = href.replace(/\/$/, "");
+    return pathname?.replace(/\/$/, "") === route || Boolean(pathname?.startsWith(`${route}/`));
   };
 
   return (
@@ -91,17 +93,15 @@ export function Header() {
         )}
       >
         <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between md:h-20">
-          <Link href="/" className="group flex items-baseline gap-2 font-serif text-lg tracking-tight">
-            <span>{site.shortName ?? site.name}</span>
-            <span className="hidden size-1.5 translate-y-[-2px] rounded-full bg-accent transition-transform duration-500 group-hover:scale-150 sm:inline-block" aria-hidden />
-          </Link>
+          <BrandSocials />
 
-          <div className="hidden items-center gap-8 lg:flex">
-            <ul className="flex items-center gap-7">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+            <ul className="flex items-center gap-5 xl:gap-7">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={!item.href.startsWith("/#") && isActive(item.href) ? "page" : undefined}
                     className={cn("link-draw text-sm text-ink-2 transition-colors hover:text-ink", isActive(item.href) && "text-ink")}
                   >
                     {item.label}

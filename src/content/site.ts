@@ -26,7 +26,7 @@ export const site = {
    * One-line positioning statement. Written for scanning, not reading.
    * Aim for ~12 words. Appears large in the hero.
    */
-  tagline: "Power electronics, from model to bench.",
+  tagline: "Power electronics, with AI in the workflow.",
 
   /** Where you are based. Shown in the hero meta and footer. */
   location: "India",
@@ -50,6 +50,7 @@ export const site = {
   socials: [
     { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/mahesh-natham" },
     { id: "github", label: "GitHub", href: "https://github.com/Mahesh-Natham" },
+    { id: "twitter", label: "X", href: "https://x.com/Mahesh_Natham" },
     { id: "mail", label: "Email", href: "mailto:maheshnatham22@gmail.com" },
   ] satisfies SocialLink[],
 
@@ -57,7 +58,7 @@ export const site = {
   seo: {
     title: "Durga Mahesh Natham | Power Electronics & EV R&D",
     description:
-      "Portfolio of Durga Mahesh Natham: power electronics hardware design, grid-connected inverters, EV charging infrastructure, PCB layout, control systems and MATLAB/Simulink.",
+      "Power electronics hardware, EV charging and embedded control. Durga Mahesh Natham explores AI-assisted design, code review and testing.",
     keywords: [
       "power electronics",
       "hardware engineer",
@@ -89,7 +90,7 @@ export const navigation = [
   { label: "Tools", href: "/#tools" },
   { label: "Research", href: "/#research" },
   { label: "About", href: "/#about" },
-  { label: "Journal", href: "/blog" },
+  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -98,11 +99,12 @@ export const navigation = [
  * `principles` renders as a numbered list; `tools` feeds the marquee.
  */
 export const about = {
-  heading: "From block diagram to a board that runs on the bench.",
+  heading: "Power electronics, from design to validation.",
   paragraphs: [
-    "I design hardware for EV charging and grid-connected power systems. My work spans schematic capture, multilayer PCB layout, gate-drive and sensing circuits, STM32 firmware, and bench validation.",
+    "I design and test hardware for EV charging and grid-connected power systems. My work takes me from schematics and PCB layout through STM32 firmware, bring-up and bench validation.",
+    "I’m exploring how AI can help automate the repetitive parts of that work: setting up simulation sweeps, sorting through test logs and drafting reports from measurements. I want to spend less time on those steps and more time understanding why a design behaves the way it does.",
     "I came to power electronics through a diploma in EEE, a B.Tech, and then an M.Tech at Mahindra University, where I ranked second. Teaching power electronics and autonomous EV labs taught me to explain the decisions behind a design, not just show the finished board.",
-    "In industry R&D I work on chargers, inverters, and the equipment used to test them. I am particularly interested in EV powertrain, charging, and hardware-in-the-loop roles in Europe.",
+    "I’m especially interested in EV powertrain, charging and hardware-in-the-loop roles in Europe.",
   ],
   principles: [
     {
@@ -123,10 +125,12 @@ export const about = {
     },
   ],
   tools: [
-    { title: "Power hardware", detail: "Inverters, AFE, PFC, DC–DC converters, EVSE, regenerative loads, multilayer PCB design" },
-    { title: "Control and embedded", detail: "MATLAB/Simulink, STM32, ESP32, Embedded C, PI/PR and FOC, CAN and Modbus" },
-    { title: "Validation and documentation", detail: "HIL testing, LabVIEW, oscilloscope and power analyser, datasheets and lab manuals" },
-    { title: "Engineering software", detail: "Altium Designer, PLECS, LTspice, Python, TypeScript, Rust and Git" },
+    { title: "Circuit & PCB design", items: ["Altium Designer", "EasyEDA", "LTspice"] },
+    { title: "Modelling & simulation", items: ["MATLAB", "Simulink", "Simscape", "PLECS"] },
+    { title: "Embedded development", items: ["STM32CubeIDE", "STM32CubeMonitor", "Embedded C", "ESP32"] },
+    { title: "Lab & validation", items: ["LabVIEW", "DOPSoft", "Oscilloscope", "Power analyser", "Hardware-in-the-loop"] },
+    { title: "Software development", items: ["VS Code", "Git", "Python", "TypeScript", "Rust"] },
+    { title: "AI tools I’m exploring", items: ["ChatGPT", "Codex", "Claude Code", "Gemini"] },
   ],
   /** Path relative to /public. A portrait, ideally 4:5 ratio. Set to undefined to show a plain swatch. */
   portrait: undefined as string | undefined, // e.g. "/images/portrait.jpg"
@@ -137,7 +141,7 @@ export const about = {
     { period: "Aug 2023–Apr 2025", role: "Teaching Assistant", org: "Mahindra University · École Centrale School of Engineering", detail: "Ran Power Electronics and Autonomous EV labs and wrote an STM32 timers lab manual." },
   ],
   education: [
-    { period: "2023–2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University · 2nd rank · CGPA 8.7/10" },
+    { period: "2023–2025", role: "M.Tech, Autonomous Electric Vehicles", org: "Mahindra University · 2nd rank" },
     { period: "2020–2023", role: "B.Tech, Electrical & Electronics Engineering", org: "Dhanekula Institute of Engineering & Technology" },
     { period: "2017–2020", role: "Diploma, Electrical & Electronics Engineering", org: "Govt. Polytechnic, Vizianagaram" },
   ],

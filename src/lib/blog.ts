@@ -8,6 +8,7 @@
  *   date: "2024-03-12"          # ISO date
  *   summary: "One or two sentences shown in the list."
  *   tags: ["design", "process"] # optional
+ *   linkedinUrl: "https://www.linkedin.com/posts/..." # optional original post
  *   draft: false                # optional; drafts are hidden in production
  *   ---
  *
@@ -29,6 +30,7 @@ export interface PostMeta {
   summary: string;
   tags: string[];
   draft: boolean;
+  linkedinUrl?: string;
   readingTime: string;
 }
 
@@ -42,10 +44,26 @@ interface Frontmatter {
   summary?: string;
   tags?: string[];
   draft?: boolean;
+  linkedinUrl?: string;
 }
 
 function isVisible(post: PostMeta) {
   return process.env.NODE_ENV !== "production" || !post.draft;
+}
+
+function validatedLinkedInPost(value: unknown) {
+  if (typeof value !== "string") return undefined;
+  try {
+    const url = new URL(value);
+    if (
+      url.protocol === "https:" && !url.username && !url.password &&
+      ["linkedin.com", "www.linkedin.com"].includes(url.hostname) &&
+      /^\/(?:posts\/.+|feed\/update\/.+|pulse\/.+)/.test(url.pathname)
+    ) return url.href;
+  } catch {
+    // Optional metadata must not break an otherwise valid post.
+  }
+  return undefined;
 }
 
 async function readPostFile(filename: string): Promise<Post> {
@@ -65,6 +83,7 @@ async function readPostFile(filename: string): Promise<Post> {
     summary: fm.summary ?? "",
     tags: fm.tags ?? [],
     draft: fm.draft ?? false,
+    linkedinUrl: validatedLinkedInPost(fm.linkedinUrl),
     readingTime: readingTime(content).text,
     content,
   };

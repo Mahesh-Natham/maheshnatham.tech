@@ -14,11 +14,11 @@ export async function Journal() {
       <div className="container-x">
         <SectionHeading
           index="06"
-          eyebrow="Journal"
-          title="Notes from the bench, written as I go."
-          description="Short posts on power electronics design, control tuning, PCB layout lessons and the occasional debugging story."
+          eyebrow="Blog"
+          title="Engineering notes and updates."
+          description="Professional posts on power electronics, embedded development and what I’m learning about using AI in engineering."
           action={
-            <Button href="/blog" variant="ghost">
+            <Button href="/blog/" variant="ghost">
               All posts
               <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Button>

@@ -5,14 +5,14 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pb-11 pt-24 sm:pb-16 sm:pt-32 lg:pt-36">
       <div className="ruled pointer-events-none absolute inset-0 opacity-15" aria-hidden />
-      <div className="container-x relative grid gap-8 lg:grid-cols-[1.55fr_.9fr] lg:items-end lg:gap-14">
+      <div className="container-x relative grid gap-8 lg:grid-cols-[1.55fr_.9fr] lg:items-center lg:gap-14">
         <div>
           <p className="eyebrow mb-4 text-accent">{site.name} <span aria-hidden="true">/</span> {site.role}</p>
-          <h1 id="hero-title" className="max-w-[16ch] text-[clamp(2.65rem,6.2vw,5.8rem)] leading-[.98] text-ink">
+          <h1 id="hero-title" className="max-w-[19ch] text-[clamp(2.65rem,5.5vw,5.25rem)] leading-[.98] text-ink">
             {site.tagline}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
-            I design chargers, inverters and emulators, from schematic and PCB layout to embedded control and bench bring-up.
+            I design chargers, inverters and emulators, from PCB layout to bench bring-up. I’m learning to use AI to explore design options, review code and write tests. Simulation and bench measurements still guide my decisions.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button href="/#work">See selected work</Button>

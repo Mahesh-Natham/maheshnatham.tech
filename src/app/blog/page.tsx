@@ -4,9 +4,9 @@ import { PostRow } from "@/components/ui/post-row";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
-  title: "Engineering journal",
+  title: "Engineering Blog",
   alternates: { canonical: "/blog/" },
-  description: "Essays and notes on design, engineering and process.",
+  description: "Professional posts on power electronics, embedded systems, testing and learning to use AI in engineering.",
 };
 
 export default async function BlogIndexPage() {
@@ -15,10 +15,10 @@ export default async function BlogIndexPage() {
   return (
     <div className="container-x pb-24 pt-32 md:pb-32 md:pt-44">
       <Reveal as="header" className="mb-16 max-w-3xl md:mb-24">
-        <p className="eyebrow mb-5">Journal</p>
-        <h1 className="text-5xl leading-[1.02] md:text-7xl">Notes from the electronics bench.</h1>
+        <p className="eyebrow mb-5">Blog</p>
+        <h1 className="text-5xl leading-[1.02] md:text-7xl">Engineering Blog</h1>
         <p className="mt-6 text-lg text-ink-2">
-          {posts.length} {posts.length === 1 ? "post" : "posts"}. Practical notes on converter design, control and validation.
+          Practical notes on hardware, control, bench testing and what I’m learning about AI in engineering. When a post also appears on LinkedIn, I’ll link to the original.
         </p>
       </Reveal>
 
@@ -30,7 +30,7 @@ export default async function BlogIndexPage() {
         </ul>
       ) : (
         <p className="border-t border-line pt-8 text-ink-3">
-          Nothing here yet. Add an <code>.mdx</code> file to <code>content/blog</code> to publish your first post.
+          No posts yet.
         </p>
       )}
     </div>

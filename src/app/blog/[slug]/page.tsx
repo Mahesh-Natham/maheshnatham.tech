@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeSlug from "rehype-slug";
 import rehypeKatex from "rehype-katex";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { site } from "@/content/site";
 import { mdxComponents } from "@/components/mdx/mdx-components";
@@ -71,9 +71,9 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
       <article className="container-x pb-24 pt-32 md:pb-32 md:pt-40">
         <Reveal as="header" className="mx-auto max-w-3xl">
-          <Link href="/blog" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
+          <Link href="/blog/" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
-            Journal
+            Back to the blog
           </Link>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-3">
@@ -107,6 +107,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         </Reveal>
 
         <footer className="mx-auto mt-20 max-w-3xl border-t border-line pt-8">
+          {post.linkedinUrl ? (
+            <a href={post.linkedinUrl} className="link-draw mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+              View the original LinkedIn post <ArrowUpRight size={14} aria-hidden />
+            </a>
+          ) : null}
           <p className="text-sm text-ink-3">
             Written by <span className="text-ink">{site.name}</span>. Thoughts or corrections?{" "}
             <a href={`mailto:${site.email}`} className="link-draw text-ink">

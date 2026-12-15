@@ -9,15 +9,16 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   className?: string;
+  titleClassName?: string;
   /** Optional action rendered on the right (e.g. a "View all" link). */
   action?: React.ReactNode;
 }
 
 /**
- * Consistent section header: numeral + eyebrow on one line, a large serif
+ * Consistent section header: numeral + eyebrow on one line, a large
  * title, and an optional description. Everything reveals on scroll.
  */
-export function SectionHeading({ index, eyebrow, title, description, className, action }: SectionHeadingProps) {
+export function SectionHeading({ index, eyebrow, title, description, className, titleClassName, action }: SectionHeadingProps) {
   return (
     <Reveal as="header" className={cn("mb-12 md:mb-16", className)}>
       <div className="flex items-center gap-3 mb-5">
@@ -27,7 +28,7 @@ export function SectionHeading({ index, eyebrow, title, description, className, 
       </div>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl leading-[1.05]">{title}</h2>
+          <h2 className={cn("text-4xl md:text-5xl lg:text-6xl leading-[1.05]", titleClassName)}>{title}</h2>
           {description ? <p className="mt-5 text-base md:text-lg text-ink-2 max-w-xl">{description}</p> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}

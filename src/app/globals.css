@@ -161,6 +161,13 @@
     text-wrap: balance;
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+    font-weight: 500;
+    font-feature-settings: normal;
+  }
+
   p {
     text-wrap: pretty;
   }

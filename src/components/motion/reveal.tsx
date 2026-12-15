@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Scroll-triggered reveal. Children fade and rise into place once when
+ * Scroll-triggered accent. Children stay visible and settle into place when
  * they enter the viewport. Pass `delay` to offset within a group.
  *
  * Uses `m` (not `motion`) so it works with LazyMotion's strict mode and
@@ -21,8 +21,8 @@ export function Reveal({ delay = 0, as = "div", children, ...rest }: RevealProps
   const Tag = m[as] as typeof m.div;
   return (
     <Tag
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 6 }}
+      whileInView={{ y: 0 }}
       viewport={viewport}
       transition={{ ...transition, delay }}
       {...rest}

@@ -11,9 +11,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { site } from "@/content/site";
 import { mdxComponents } from "@/components/mdx/mdx-components";
-import { ReadingProgress } from "@/components/motion/reading-progress";
-import { Reveal } from "@/components/motion/reveal";
-import { Tag } from "@/components/ui/tag";
+import { ProgressBar } from "@/components/site/progress-bar";
 import { formatDate } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -66,60 +64,63 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
   return (
     <>
-      <ReadingProgress />
+      <ProgressBar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className="container-x pb-24 pt-32 md:pb-32 md:pt-40">
-        <Reveal as="header" className="mx-auto max-w-3xl">
-          <Link href="/blog/" className="group inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-ink">
-            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
-            Back to the blog
-          </Link>
+      <article>
+        <header className="page-head">
+          <div className="wrap-narrow">
+            <Link href="/blog/" className="back">
+              <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
+              All writing
+            </Link>
+            <p className="small intro-in">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readingTime}
+            </p>
+            <h1 className="display intro-in" style={{ ["--i" as string]: 1, marginTop: "var(--s3)" }}>
+              {post.title}
+            </h1>
+            {post.summary ? (
+              <p className="lead intro-in" style={{ ["--i" as string]: 2 }}>
+                {post.summary}
+              </p>
+            ) : null}
+            {post.tags.length ? (
+              <ul className="tags intro-in" style={{ ["--i" as string]: 3, marginTop: "var(--s5)" }}>
+                {post.tags.map((t) => (
+                  <li key={t} className="pill">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </header>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-3">
-            <time dateTime={post.date} className="text-sage">
-              {formatDate(post.date)}
-            </time>
-            <span aria-hidden>&middot;</span>
-            <span>{post.readingTime}</span>
+        <div className="wrap-narrow" style={{ paddingBottom: "var(--section)" }}>
+          <div className="article">
+            <MDXRemote
+              source={post.content}
+              components={mdxComponents}
+              options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, rehypeKatex] } }}
+            />
           </div>
 
-          <h1 className="mt-5 text-4xl leading-[1.05] md:text-6xl">{post.title}</h1>
-          {post.summary ? <p className="mt-6 font-serif text-xl leading-relaxed text-ink-2 md:text-2xl">{post.summary}</p> : null}
-
-          {post.tags.length ? (
-            <div className="mt-8 flex flex-wrap gap-1.5">
-              {post.tags.map((t) => (
-                <Tag key={t} tone="sage">
-                  {t}
-                </Tag>
-              ))}
-            </div>
-          ) : null}
-        </Reveal>
-
-        <Reveal delay={0.1} className="prose mx-auto mt-16 max-w-3xl">
-          <MDXRemote
-            source={post.content}
-            components={mdxComponents}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, rehypeKatex] } }}
-          />
-        </Reveal>
-
-        <footer className="mx-auto mt-20 max-w-3xl border-t border-line pt-8">
-          {post.linkedinUrl ? (
-            <a href={post.linkedinUrl} className="link-draw mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-              View the original LinkedIn post <ArrowUpRight size={14} aria-hidden />
-            </a>
-          ) : null}
-          <p className="text-sm text-ink-3">
-            Written by <span className="text-ink">{site.name}</span>. Thoughts or corrections?{" "}
-            <a href={`mailto:${site.email}`} className="link-draw text-ink">
-              Send a note
-            </a>
-            .
-          </p>
-        </footer>
+          <footer className="post-foot">
+            {post.linkedinUrl ? (
+              <a href={post.linkedinUrl} className="link" target="_blank" rel="noopener noreferrer">
+                Original post on LinkedIn <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />
+              </a>
+            ) : null}
+            <p className="small">
+              Spotted a mistake or want to compare notes?{" "}
+              <a href={`mailto:${site.email}`} className="link">
+                Write to {site.shortName.split(" ")[0]}
+              </a>
+              .
+            </p>
+          </footer>
+        </div>
       </article>
     </>
   );

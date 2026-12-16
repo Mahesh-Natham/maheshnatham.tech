@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Inter, JetBrains_Mono } from "next/font/google";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { Instrument_Sans } from "next/font/google";
+import { Nav } from "@/components/site/nav";
+import { Footer } from "@/components/site/footer";
+import { Reveal } from "@/components/site/reveal";
 import { site } from "@/content/site";
-import { Providers } from "./providers";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const heading = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap", weight: "500" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500"] });
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.seo.title,
-    template: `%s — ${site.name}`,
+    template: `%s · ${site.shortName}`,
   },
   description: site.seo.description,
   keywords: [...site.seo.keywords],
@@ -38,29 +41,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#15161a" },
-  ],
+  themeColor: "#fbfbfd",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${heading.variable} ${mono.variable} h-full`} suppressHydrationWarning>
-      <body className="grain flex min-h-full flex-col">
-        <Providers>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
-          >
-            Skip to content
-          </a>
-          <Header />
-          <main id="main" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <Footer />
-        </Providers>
+    <html lang="en" className={instrument.variable}>
+      <head>
+        {/* Reveal effects only apply once JavaScript runs, so content never stays hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <Reveal />
       </body>
     </html>
   );

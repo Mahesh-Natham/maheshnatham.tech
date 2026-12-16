@@ -1,14 +1,23 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="container-x flex flex-1 flex-col items-start justify-center py-40">
-      <p className="eyebrow mb-5">404</p>
-      <h1 className="max-w-2xl text-5xl leading-[1.02] md:text-7xl">This page has wandered off the grid.</h1>
-      <p className="mt-6 max-w-md text-lg text-ink-2">The link may be old, or the page may have moved. Either way, the front page is a good place to start.</p>
-      <Button href="/" className="mt-10">
-        Back to home
-      </Button>
-    </div>
+    <section className="page-head" style={{ flex: 1, paddingBottom: "var(--section)" }}>
+      <div className="wrap">
+        <p className="small">Page not found</p>
+        <h1 className="display" style={{ marginTop: "var(--s3)" }}>
+          There’s nothing at this address.
+        </h1>
+        <p className="lead">The link may be out of date. The home page lists everything that is here.</p>
+        <div className="actions" style={{ marginTop: "var(--s6)" }}>
+          <Link href="/" className="btn btn-primary">
+            Go to the home page
+          </Link>
+          <Link href="/work/" className="btn btn-quiet">
+            See all projects
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

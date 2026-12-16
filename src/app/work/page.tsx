@@ -1,44 +1,51 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { projectCategories, projects } from "@/content/projects";
+import { categoryLabel } from "@/lib/catalogue";
+import { ProjectTile } from "@/components/work/project-tile";
 
 export const metadata: Metadata = {
-  title: "All projects",
-  description: "Autonomous EV projects, power electronics research, industry R&D and software projects by Durga Mahesh Natham.",
+  title: "Projects",
+  description: "Inverters, active front ends, EV charging test rigs, emulators and research by Durga Mahesh Natham, grouped by area.",
   alternates: { canonical: "/work/" },
 };
 
-export default function WorkIndex() {
+export default function WorkIndexPage() {
+  const groups = projectCategories
+    .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id) }))
+    .filter((g) => g.items.length);
+
   return (
-    <div className="container-x pb-24 pt-28 md:pt-36">
-      <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-ink-3 hover:text-ink">
-        <ArrowLeft size={14} aria-hidden />
-        Home
-      </Link>
-      <h1 className="mt-6 text-5xl md:text-7xl">All projects</h1>
-      <p className="mt-4 max-w-2xl text-lg text-ink-2">
-        Autonomous EV research, converter hardware and control, and tools I build for engineering and testing.
-      </p>
-      <nav aria-label="Project categories" className="mt-8 flex flex-wrap gap-4 text-sm font-medium text-accent">
-        {projectCategories.map(({ id, title }) => <a key={id} href={`#${id}`} className="link-draw">{title}</a>)}
-      </nav>
-      {projectCategories.map(({ id, title }) => (
-        <section key={id} id={id} aria-labelledby={`group-${id}`} className="mt-12 scroll-mt-24 border-t border-line pt-7">
-          <h2 id={`group-${id}`} className="text-3xl">{title}</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-            {projects.filter((project) => project.category === id).map((project) => (
-              <li key={project.slug}>
-                <Link href={`/work/${project.slug}/`} className="group block h-full rounded-lg border border-line p-5 transition-colors hover:border-accent">
-                  <span className="eyebrow text-ink-3">{[project.year, project.stage ?? project.validation].filter(Boolean).join(" · ")}</span>
-                  <h3 className="mt-2 font-serif text-xl text-ink group-hover:text-accent">{project.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-2">{project.summary}</p>
-                </Link>
-              </li>
+    <>
+      <header className="page-head">
+        <div className="wrap">
+          <h1 className="display intro-in">Projects</h1>
+          <p className="lead intro-in" style={{ ["--i" as string]: 1 }}>
+            {projects.length} projects across power electronics, industry R&D, autonomous EVs and software. Each one opens into the full story.
+          </p>
+          <nav aria-label="Project areas" className="chips intro-in" style={{ ["--i" as string]: 2 }}>
+            {groups.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="chip">
+                {categoryLabel[g.id]} <span className="count">{g.items.length}</span>
+              </a>
             ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+          </nav>
+        </div>
+      </header>
+
+      <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
+        {groups.map((g) => (
+          <section key={g.id} id={g.id} className="group" aria-labelledby={`${g.id}-title`}>
+            <h2 id={`${g.id}-title`} className="group-title">
+              {g.title}
+            </h2>
+            <ul className="grid bento">
+              {g.items.map((p, i) => (
+                <ProjectTile key={p.slug} project={p} span={4} index={i} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

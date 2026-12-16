@@ -47,9 +47,9 @@ export interface SocialLink {
 
 /** Primary navigation. Hash links point at sections on the home page. */
 export const navigation = [
-  { label: "Systems", href: "/#systems" },
+  { label: "Work", href: "/work/" },
   { label: "Research", href: "/#research" },
-  { label: "Path", href: "/#path" },
+  { label: "About", href: "/#about" },
   { label: "Writing", href: "/blog/" },
 ] as const;
 

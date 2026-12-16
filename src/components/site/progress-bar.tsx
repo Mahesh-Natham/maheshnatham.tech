@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** A thin signal-coloured bar along the top edge that tracks reading position. */
+/** A thin accent bar along the top edge that tracks reading position. */
 export function ProgressBar() {
   const bar = useRef<HTMLDivElement>(null);
 
@@ -27,5 +27,5 @@ export function ProgressBar() {
     };
   }, []);
 
-  return <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-volt" />;
+  return <div ref={bar} aria-hidden className="progress" />;
 }

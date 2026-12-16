@@ -10,6 +10,7 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
+      className="btn btn-quiet"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(email);
@@ -19,9 +20,8 @@ export function CopyEmail({ email }: { email: string }) {
           window.location.href = `mailto:${email}`;
         }
       }}
-      className="readout inline-flex items-center gap-2 rounded-full border border-rule-2 px-4 py-3 text-fg transition-colors hover:border-fg-3 hover:bg-panel-2"
     >
-      {copied ? <Check size={14} className="text-volt" aria-hidden /> : <Copy size={14} aria-hidden />}
+      {copied ? <Check size={16} strokeWidth={1.75} aria-hidden /> : <Copy size={16} strokeWidth={1.5} aria-hidden />}
       <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
     </button>
   );

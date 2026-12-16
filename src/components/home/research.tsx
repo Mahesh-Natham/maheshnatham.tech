@@ -1,49 +1,47 @@
-import { ArrowUpRight } from "lucide-react";
 import { research } from "@/content/site";
-import { SectionHead } from "./section-head";
 
 export function Research() {
+  const papers = research.filter((r) => r.kind === "paper");
+  const patents = research.filter((r) => r.kind === "patent");
+
   return (
-    <section id="research" aria-labelledby="research-title" className="frame scroll-mt-20 pt-28 md:pt-40">
-      <SectionHead
-        index="03"
-        label="Research"
-        titleId="research-title"
-        title={
-          <>
-            Peer-reviewed <span className="text-fg-3">and on file at the patent office.</span>
-          </>
-        }
-      />
-      <ul className="border-t border-rule">
-        {research.map((item) => {
-          const tag = item.kind === "paper" ? `Paper · ${item.credit ?? item.status}` : `Patent · ${item.status}`;
-          return (
-            <li key={item.title} className="on-view grid gap-5 border-b border-rule py-8 md:grid-cols-[7rem_minmax(0,1fr)_auto] md:gap-10 md:py-10">
-              <p className="font-mono text-3xl tracking-tight text-fg-3 md:text-4xl">{item.year}</p>
+    <section id="research" className="section" aria-labelledby="research-title">
+      <div className="wrap">
+        <div className="section-head split">
+          <h2 id="research-title" className="h2 rv">
+            Research
+          </h2>
+          <p className="lead rv">
+            {papers.length} IEEE papers and {patents.length} Indian patents on inverter control, GaN gate drive, power converters and EV charging.
+          </p>
+        </div>
+
+        <ul className="pubs">
+          {[...papers, ...patents].map((r, i) => (
+            <li key={r.title} className="pub rv" style={{ ["--i" as string]: i % 2 }}>
+              <p className="pub-kind">
+                {r.kind === "paper" ? "Paper" : "Patent"}
+                <span>{r.year}</span>
+              </p>
               <div>
-                <p className={`readout ${item.kind === "paper" ? "text-volt" : "text-phase-b"}`}>{tag}</p>
-                <h3 className="mt-3 text-xl leading-snug md:text-2xl">{item.title}</h3>
-                <p className="mt-3 text-fg-2">{item.venue}</p>
-                {item.authors ? <p className="mt-2 text-sm leading-relaxed text-fg-3">{item.authors}</p> : null}
-                {item.doi ? <p className="readout mt-3 normal-case tracking-normal text-fg-3">DOI {item.doi}</p> : null}
+                <h3 className="pub-title">{r.title}</h3>
+                <p className="pub-venue">{r.venue}</p>
+                {r.authors ? <p className="pub-venue">{r.authors}</p> : null}
+                <p className="pub-meta">
+                  <span className={`pill ${r.status === "Granted" ? "pill-accent" : ""}`}>{r.status}</span>
+                  {r.credit ? <span className="pill">{r.credit}</span> : null}
+                  {r.doi ? <span className="pill">DOI {r.doi}</span> : null}
+                </p>
               </div>
-              {item.link ? (
-                <a
-                  href={item.link}
-                  className="group readout inline-flex h-fit items-center gap-2 self-start rounded-full border border-rule-2 px-4 py-3 text-fg transition-colors hover:border-volt hover:bg-volt hover:text-void"
-                  aria-label={`Read the paper “${item.title}”`}
-                >
-                  Read paper
-                  <ArrowUpRight size={14} aria-hidden />
+              {r.link ? (
+                <a href={r.link} className="btn btn-quiet pub-action" target="_blank" rel="noopener noreferrer">
+                  Read the paper
                 </a>
-              ) : (
-                <span className="readout self-start text-fg-3">Indian Patent Office</span>
-              )}
+              ) : null}
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

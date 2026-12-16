@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { TopBar } from "@/components/site/top-bar";
-import { SiteFooter } from "@/components/site/site-footer";
-import { Spotlight } from "@/components/site/spotlight";
+import { Instrument_Sans } from "next/font/google";
+import { Nav } from "@/components/site/nav";
+import { Footer } from "@/components/site/footer";
+import { Reveal } from "@/components/site/reveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", weight: ["400", "500"] });
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -37,26 +41,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0f",
-  colorScheme: "dark",
+  themeColor: "#fbfbfd",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full`}>
-      <body className="flex min-h-full flex-col bg-base text-fg">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-volt focus:px-4 focus:py-2 focus:text-void"
-        >
+    <html lang="en" className={instrument.variable}>
+      <head>
+        {/* Reveal effects only apply once JavaScript runs, so content never stays hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <TopBar />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
-        <Spotlight />
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <Reveal />
       </body>
     </html>
   );

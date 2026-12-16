@@ -67,34 +67,38 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       <ProgressBar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className="frame pb-28 pt-28 md:pb-40 md:pt-36">
-        <div className="mx-auto max-w-3xl">
-          <Link href="/blog/" className="group readout inline-flex items-center gap-2 text-fg-3 transition-colors hover:text-fg">
-            <ArrowLeft size={14} className="transition-transform duration-500 group-hover:-translate-x-1" aria-hidden />
-            All writing
-          </Link>
-
-          <header className="enter mt-12">
-            <p className="readout flex flex-wrap items-center gap-x-3 gap-y-2 text-fg-3">
-              <time dateTime={post.date} className="text-volt">
-                {formatDate(post.date)}
-              </time>
-              <span>{post.readingTime}</span>
+      <article>
+        <header className="page-head">
+          <div className="wrap-narrow">
+            <Link href="/blog/" className="back">
+              <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
+              All writing
+            </Link>
+            <p className="small intro-in">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readingTime}
             </p>
-            <h1 className="mt-6 text-[clamp(2.3rem,5.4vw,4.4rem)] leading-[1] tracking-[-0.045em]">{post.title}</h1>
-            {post.summary ? <p className="mt-7 text-xl leading-relaxed text-fg-2">{post.summary}</p> : null}
+            <h1 className="display intro-in" style={{ ["--i" as string]: 1, marginTop: "var(--s3)" }}>
+              {post.title}
+            </h1>
+            {post.summary ? (
+              <p className="lead intro-in" style={{ ["--i" as string]: 2 }}>
+                {post.summary}
+              </p>
+            ) : null}
             {post.tags.length ? (
-              <ul className="mt-8 flex flex-wrap gap-2">
+              <ul className="tags intro-in" style={{ ["--i" as string]: 3, marginTop: "var(--s5)" }}>
                 {post.tags.map((t) => (
-                  <li key={t} className="readout rounded-md border border-rule-2 px-2 py-1 text-fg-3">
+                  <li key={t} className="pill">
                     {t}
                   </li>
                 ))}
               </ul>
             ) : null}
-          </header>
+          </div>
+        </header>
 
-          <div className="article mt-14 border-t border-rule pt-10">
+        <div className="wrap-narrow" style={{ paddingBottom: "var(--section)" }}>
+          <div className="article">
             <MDXRemote
               source={post.content}
               components={mdxComponents}
@@ -102,15 +106,15 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
             />
           </div>
 
-          <footer className="mt-20 rounded-[1.25rem] border border-rule bg-panel p-7">
+          <footer className="post-foot">
             {post.linkedinUrl ? (
-              <a href={post.linkedinUrl} className="readout mb-5 inline-flex items-center gap-2 text-volt">
-                Original post on LinkedIn <ArrowUpRight size={14} aria-hidden />
+              <a href={post.linkedinUrl} className="link" target="_blank" rel="noopener noreferrer">
+                Original post on LinkedIn <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />
               </a>
             ) : null}
-            <p className="text-fg-2">
+            <p className="small">
               Spotted a mistake or want to compare notes?{" "}
-              <a href={`mailto:${site.email}`} className="text-fg underline decoration-volt underline-offset-4">
+              <a href={`mailto:${site.email}`} className="link">
                 Write to {site.shortName.split(" ")[0]}
               </a>
               .

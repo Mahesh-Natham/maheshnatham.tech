@@ -10,19 +10,23 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <div className="frame flex flex-1 flex-col justify-center py-40">
-      <p className="readout text-volt">Fault</p>
-      <h1 className="mt-6 max-w-3xl text-[clamp(2.4rem,6vw,5rem)] leading-[0.95] tracking-[-0.05em]">This page tripped while loading.</h1>
-      <p className="mt-6 max-w-md text-lg text-fg-2">Trying again usually clears it. If not, the home page still works.</p>
-      {error.digest ? <p className="readout mt-4 text-fg-3">Reference {error.digest}</p> : null}
-      <div className="mt-10 flex flex-wrap gap-3">
-        <button type="button" onClick={reset} className="rounded-full bg-volt px-6 py-3.5 font-semibold text-void transition-colors hover:bg-volt-2">
-          Try again
-        </button>
-        <Link href="/" className="rounded-full border border-rule-2 px-6 py-3.5 font-semibold text-fg transition-colors hover:bg-panel-2">
-          Home page
-        </Link>
+    <section className="page-head" style={{ flex: 1, paddingBottom: "var(--section)" }}>
+      <div className="wrap">
+        <p className="small">Something went wrong</p>
+        <h1 className="display" style={{ marginTop: "var(--s3)" }}>
+          This page didn’t load.
+        </h1>
+        <p className="lead">Trying again usually fixes it. The home page still works if it doesn’t.</p>
+        {error.digest ? <p className="tiny" style={{ marginTop: "var(--s3)" }}>Reference {error.digest}</p> : null}
+        <div className="actions" style={{ marginTop: "var(--s6)" }}>
+          <button type="button" onClick={reset} className="btn btn-primary">
+            Try again
+          </button>
+          <Link href="/" className="btn btn-quiet">
+            Go to the home page
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

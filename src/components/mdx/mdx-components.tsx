@@ -19,6 +19,6 @@ export const mdxComponents = {
     );
   },
   img: ({ src = "", alt = "" }: ComponentPropsWithoutRef<"img">) => (
-    <Image src={typeof src === "string" ? src : ""} alt={alt} width={1200} height={750} className="h-auto w-full" />
+    <Image src={typeof src === "string" ? src : ""} alt={alt} width={1200} height={750} style={{ width: "100%", height: "auto" }} />
   ),
 };

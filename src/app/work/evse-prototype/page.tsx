@@ -10,15 +10,21 @@ export const metadata: Metadata = {
 
 export default function EvseArchive() {
   return (
-    <article className="frame flex flex-1 flex-col justify-center pb-28 pt-32 md:pt-44">
-      <p className="readout text-fg-3">Archive · 2025</p>
-      <h1 className="mt-6 max-w-4xl text-[clamp(2.4rem,6vw,5rem)] leading-[0.95] tracking-[-0.05em]">EVSE Charging Station Prototype</h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-2">
-        An earlier prototype at Silov Solutions that combined embedded control, an operator interface and remote monitoring for bench evaluation. It is kept here so old links still work, and is no longer part of the project list.
-      </p>
-      <Link href="/work/" className="mt-10 w-fit rounded-full border border-rule-2 px-6 py-3.5 font-semibold text-fg transition-colors hover:border-volt hover:text-volt">
-        See current projects
-      </Link>
+    <article className="page-head" style={{ flex: 1, paddingBottom: "var(--section)" }}>
+      <div className="wrap">
+        <p className="small">Archived project, 2025</p>
+        <h1 className="display" style={{ marginTop: "var(--s3)" }}>
+          EVSE Charging Station Prototype
+        </h1>
+        <p className="lead">
+          An earlier prototype at Silov Solutions that combined embedded control, an operator interface and remote monitoring for bench evaluation. It is kept here so old links still work, and is no longer part of the project list.
+        </p>
+        <div className="actions" style={{ marginTop: "var(--s6)" }}>
+          <Link href="/work/" className="btn btn-primary">
+            See current projects
+          </Link>
+        </div>
+      </div>
     </article>
   );
 }
